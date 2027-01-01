@@ -13,10 +13,15 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
 
     .hero {
       position: relative;
@@ -122,7 +127,6 @@
       border: 1px solid var(--border);
     }
     .link-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .link-pill.muted { color: var(--muted); background: transparent; }
 
     .desc { margin: 0; color: #cbd5e1; line-height: 1.68; font-size: 0.96rem; white-space: pre-line; }
 
@@ -314,20 +318,23 @@
         null
       );
 
-      const covers = (data.coverImages || []).filter((c) => c && c.url && !c.url.endsWith("/undefined") && !c.url.endsWith("/null"));
+      const covers = (data.coverImages || [])
+        .map((c) => ({ ...c, displayUrl: c.localUrl || c.url }))
+        .filter((c) => c.displayUrl && !c.displayUrl.endsWith("/undefined") && !c.displayUrl.endsWith("/null"));
+
       const gallery = document.getElementById("coverGallery");
       if (covers.length) {
         const mainImg = document.getElementById("mainCover");
         let currentIdx = 0;
-        setActiveCover(covers[0].url, 0);
+        setActiveCover(covers[0].displayUrl, 0);
         mainImg.onerror = () => {
           currentIdx += 1;
-          if (currentIdx < covers.length) setActiveCover(covers[currentIdx].url, currentIdx);
+          if (currentIdx < covers.length) setActiveCover(covers[currentIdx].displayUrl, currentIdx);
         };
 
         gallery.innerHTML = covers.map((c, i) => `
           <button class="cover-thumb ${i === 0 ? "active" : ""}" type="button" data-idx="${i}" title="Volume ${esc(c.volume ?? "—")}">
-            <img src="${esc(c.url)}" alt="Cover ${i + 1}" loading="lazy" />
+            <img src="${esc(c.displayUrl)}" alt="Cover ${i + 1}" loading="lazy" />
             <span class="cover-vol">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</span>
           </button>
         `).join("");
@@ -336,7 +343,7 @@
           btn.addEventListener("click", () => {
             const idx = Number(btn.dataset.idx);
             currentIdx = idx;
-            setActiveCover(covers[idx].url, idx);
+            setActiveCover(covers[idx].displayUrl, idx);
           });
         });
       } else {

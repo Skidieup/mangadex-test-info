@@ -141,7 +141,7 @@
   <main class="shell">
     <section class="card hero-card">
       <div class="cover-box" id="mainCoverBox" title="Click to enlarge">
-        <img id="mainCover" alt="Nano Machine cover" />
+        <img id="mainCover" alt="Cover image" />
         <span class="zoom-pill"><i data-lucide="maximize-2"></i></span>
       </div>
       <div>
@@ -214,6 +214,7 @@
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const toUrl = (v) => (!v || typeof v !== "string") ? null : (/^https?:\/\//i.test(v) ? v : `https://${v}`);
+    const bust = (url) => url ? `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}` : "";
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
@@ -235,7 +236,7 @@
     }
 
     function render(data) {
-      document.title = `${data.title || "Nano Machine"} — Info`;
+      document.title = `${data.title || "Info"} — Info`;
       document.getElementById("title").textContent = data.title || "Untitled";
       document.getElementById("altTitles").textContent = (data.alternativeTitles || []).join(" • ");
       document.getElementById("status").textContent = data.status || "—";
@@ -263,16 +264,23 @@
 
       const mainCover = document.getElementById("mainCover");
       const gallery = document.getElementById("coverGallery");
+      mainCover.removeAttribute("src");
+      gallery.innerHTML = "";
+
       if (covers.length) {
         let idx = 0;
-        const applyMain = (i) => { idx = i; mainCover.src = covers[i].src; };
+        const applyMain = (i) => {
+          idx = i;
+          mainCover.alt = `${data.title || "Manga"} cover`;
+          mainCover.src = bust(covers[i].src);
+        };
         applyMain(0);
         mainCover.onerror = () => { if (idx + 1 < covers.length) applyMain(idx + 1); };
-        document.getElementById("mainCoverBox").onclick = () => openLightbox(mainCover.src);
+        document.getElementById("mainCoverBox").onclick = () => openLightbox(covers[idx].src);
 
         gallery.innerHTML = covers.map((c, i) => `
           <button class="cover-tile" type="button" data-i="${i}">
-            <img src="${esc(c.src)}" alt="Cover ${i + 1}" loading="lazy" />
+            <img src="${esc(bust(c.src))}" alt="Cover ${i + 1}" loading="lazy" />
             <div class="cover-vol">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</div>
           </button>
         `).join("");
@@ -290,7 +298,7 @@
             const src = r.localCover || r.coverUrl || "";
             return `
               <div class="rec-card" data-i="${i}">
-                ${src ? `<img src="${esc(src)}" alt="${esc(r.title || "Recommendation")}" loading="lazy" />` : ""}
+                ${src ? `<img src="${esc(bust(src))}" alt="${esc(r.title || "Recommendation")}" loading="lazy" />` : ""}
                 <div class="rec-body">
                   <div class="rec-title">${esc(r.title || "Untitled")}</div>
                   <div class="rec-id">${esc(r.id || "")}</div>
@@ -310,7 +318,7 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    fetch("./output.json", { cache: "no-store" })
+    fetch(`./output.json?v=${Date.now()}`, { cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(render)
       .catch((err) => {

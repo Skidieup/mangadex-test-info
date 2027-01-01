@@ -57,63 +57,78 @@
   "coverImages": [
     {
       "volume": "2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a9392e62-78b1-4b08-beed-ea2e5088c0a2.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a9392e62-78b1-4b08-beed-ea2e5088c0a2.jpg",
+      "localUrl": "./covers/cover-0.jpg"
     },
     {
       "volume": "1.9",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a3cc2385-ad3a-4e29-84cb-9edf39203415.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a3cc2385-ad3a-4e29-84cb-9edf39203415.jpg",
+      "localUrl": "./covers/cover-1.jpg"
     },
     {
       "volume": "1.3",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/49760048-def5-41e3-aec8-0ec4942bf6e2.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/49760048-def5-41e3-aec8-0ec4942bf6e2.jpg",
+      "localUrl": "./covers/cover-2.jpg"
     },
     {
       "volume": "1.2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/eaaa28bc-3384-4fe5-ab52-a7db12d184fe.png"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/eaaa28bc-3384-4fe5-ab52-a7db12d184fe.png",
+      "localUrl": "./covers/cover-3.png"
     },
     {
       "volume": "1.8",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/1bc958f4-99ef-47b3-95e8-a4d9b1eedc6d.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/1bc958f4-99ef-47b3-95e8-a4d9b1eedc6d.jpg",
+      "localUrl": "./covers/cover-4.jpg"
     },
     {
       "volume": "1.7",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33700ed5-d16e-4568-ac22-ea4079eef90b.png"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33700ed5-d16e-4568-ac22-ea4079eef90b.png",
+      "localUrl": "./covers/cover-5.png"
     },
     {
       "volume": "1.6",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/da6fe319-0fdf-4a88-90bd-f537895bf237.png"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/da6fe319-0fdf-4a88-90bd-f537895bf237.png",
+      "localUrl": "./covers/cover-6.png"
     },
     {
       "volume": "1.5",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/ffb6552c-8b0f-45da-b461-2d9d6060a07e.png"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/ffb6552c-8b0f-45da-b461-2d9d6060a07e.png",
+      "localUrl": "./covers/cover-7.png"
     },
     {
       "volume": "1.1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/6b07e03d-f675-4b96-beb4-e0c4d50eb266.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/6b07e03d-f675-4b96-beb4-e0c4d50eb266.jpg",
+      "localUrl": "./covers/cover-8.jpg"
     },
     {
       "volume": "1.4",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/aa6fd46b-6661-4d64-a15f-22aaf425f509.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/aa6fd46b-6661-4d64-a15f-22aaf425f509.jpg",
+      "localUrl": "./covers/cover-9.jpg"
     },
     {
       "volume": "1.3",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33121e67-7b51-4d64-9ee8-8f0e02b6d1aa.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33121e67-7b51-4d64-9ee8-8f0e02b6d1aa.jpg",
+      "localUrl": "./covers/cover-10.jpg"
     },
     {
       "volume": "1.2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/02e18ff8-7351-4ce5-b2e8-a9e320f05727.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/02e18ff8-7351-4ce5-b2e8-a9e320f05727.jpg",
+      "localUrl": "./covers/cover-11.jpg"
     },
     {
       "volume": "1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/79f85d15-a78b-49e6-bc9e-3431647f44b5.png"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/79f85d15-a78b-49e6-bc9e-3431647f44b5.png",
+      "localUrl": "./covers/cover-12.png"
     },
     {
       "volume": "1.1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/4fbfc611-19f8-4a33-b8f3-8535c2779288.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/4fbfc611-19f8-4a33-b8f3-8535c2779288.jpg",
+      "localUrl": "./covers/cover-13.jpg"
     },
     {
       "volume": "1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/c6551cff-0fe4-4ad2-afc8-a0e452f1decf.jpg"
+      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/c6551cff-0fe4-4ad2-afc8-a0e452f1decf.jpg",
+      "localUrl": "./covers/cover-14.jpg"
     }
   ],
   "recommendations": [

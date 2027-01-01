@@ -134,63 +134,111 @@
   "recommendations": [
     {
       "id": "2db02ba8-8dfe-477b-bd48-6724fc533baf",
-      "title": "Jebal Jom Ilgeodallago"
+      "title": "Jebal Jom Ilgeodallago",
+      "coverUrl": "https://uploads.mangadex.org/covers/2db02ba8-8dfe-477b-bd48-6724fc533baf/121701a5-f261-4760-8db1-525407683ce3.png.256.jpg",
+      "localCover": "./covers/rec-0.jpg"
+    },
+    {
+      "id": "69e35e70-9a35-4334-ab95-473f1d7dc2da",
+      "title": "Wǒ Dúzì Niánjūn",
+      "coverUrl": "https://uploads.mangadex.org/covers/69e35e70-9a35-4334-ab95-473f1d7dc2da/5a9c45eb-ba5d-4b5d-be45-1ee5a380ed00.png.256.jpg",
+      "localCover": "./covers/rec-1.jpg"
     },
     {
       "id": "26513cab-0b61-482c-aa7c-d042d4fe1914",
-      "title": "Namjuga Je Geongange Jipchakamnida"
+      "title": "Namjuga Je Geongange Jipchakamnida",
+      "coverUrl": "https://uploads.mangadex.org/covers/26513cab-0b61-482c-aa7c-d042d4fe1914/3fafc778-dc3e-4baa-97fc-a205e9ac62ec.png.256.jpg",
+      "localCover": "./covers/rec-2.jpg"
+    },
+    {
+      "id": "760dd05d-1668-4603-9a87-16634b95494a",
+      "title": "Appa, Jeo neun Amugeot do Haji Aneulgeyo",
+      "coverUrl": "https://uploads.mangadex.org/covers/760dd05d-1668-4603-9a87-16634b95494a/6c68788e-8850-4929-9107-2b224e5d4184.jpg.256.jpg",
+      "localCover": "./covers/rec-3.jpg"
     },
     {
       "id": "366e489f-2aa9-4dd4-a06b-5fdf394b1737",
-      "title": "Mistaken as the Monster Duke's Wife"
+      "title": "Mistaken as the Monster Duke's Wife",
+      "coverUrl": "https://uploads.mangadex.org/covers/366e489f-2aa9-4dd4-a06b-5fdf394b1737/b24fa117-1627-442a-b486-68dc02ff2b35.jpg.256.jpg",
+      "localCover": "./covers/rec-4.jpg"
     },
     {
       "id": "58ba350d-b350-4d73-abc8-1af63d3dfa70",
-      "title": "I'm the Tutor of the Twin Highnesses"
+      "title": "I'm the Tutor of the Twin Highnesses",
+      "coverUrl": "https://uploads.mangadex.org/covers/58ba350d-b350-4d73-abc8-1af63d3dfa70/2a5eef87-96dd-4d9b-997e-40821537d005.jpg.256.jpg",
+      "localCover": "./covers/rec-5.jpg"
     },
     {
       "id": "1dd90ea6-9348-4d20-9282-caf856cb506c",
-      "title": "After His Insomnia Was Cured, the Tyrant Became Obsessive"
+      "title": "After His Insomnia Was Cured, the Tyrant Became Obsessive",
+      "coverUrl": "https://uploads.mangadex.org/covers/1dd90ea6-9348-4d20-9282-caf856cb506c/d668c095-70ab-4be5-bd26-718ec7fc5faf.jpg.256.jpg",
+      "localCover": "./covers/rec-6.jpg"
     },
     {
       "id": "3299fab7-30eb-4ff0-bac0-cb8236fdfb74",
-      "title": "Because I'm an Uncle Who Runs a Weapon Shop"
+      "title": "Because I'm an Uncle Who Runs a Weapon Shop",
+      "coverUrl": "https://uploads.mangadex.org/covers/3299fab7-30eb-4ff0-bac0-cb8236fdfb74/73e5b880-726e-42e2-8d1e-6aa6a74dbc4c.png.256.jpg",
+      "localCover": "./covers/rec-7.jpg"
     },
     {
       "id": "5cb447d3-c3f8-4fe8-a5d5-e8beb03a432d",
-      "title": "The Handmade Tales of the Handmaid"
+      "title": "The Handmade Tales of the Handmaid",
+      "coverUrl": "https://uploads.mangadex.org/covers/5cb447d3-c3f8-4fe8-a5d5-e8beb03a432d/b6c62e74-d752-4f63-b95b-d93f0243b303.jpg.256.jpg",
+      "localCover": "./covers/rec-8.jpg"
     },
     {
       "id": "40c0ac39-4f95-4cb1-bfeb-4b8b1bcce086",
-      "title": "You Are Obsessing Over the Wrong Person, Lord of the Tower!"
+      "title": "You Are Obsessing Over the Wrong Person, Lord of the Tower!",
+      "coverUrl": "https://uploads.mangadex.org/covers/40c0ac39-4f95-4cb1-bfeb-4b8b1bcce086/fbbf988f-628e-4636-b0dd-104847636d1f.jpg.256.jpg",
+      "localCover": "./covers/rec-9.jpg"
     },
     {
       "id": "1ed17a14-6153-4279-8cf1-0a955bf60932",
-      "title": "Father, I Won't Do Anything (Promo)"
+      "title": "Father, I Won't Do Anything (Promo)",
+      "coverUrl": "https://uploads.mangadex.org/covers/1ed17a14-6153-4279-8cf1-0a955bf60932/852e6abd-4dbe-4465-8b2a-b1111f6d102f.jpg.256.jpg",
+      "localCover": "./covers/rec-10.jpg"
     },
     {
       "id": "17fbdc97-60b4-4e85-9bc6-39b5bd0871f7",
-      "title": "Until the Tragic Male Lead Walks Again"
+      "title": "Until the Tragic Male Lead Walks Again",
+      "coverUrl": "https://uploads.mangadex.org/covers/17fbdc97-60b4-4e85-9bc6-39b5bd0871f7/37ff25ef-cd09-494c-8ffe-23dc959639ac.jpg.256.jpg",
+      "localCover": "./covers/rec-11.jpg"
     },
     {
       "id": "3f14383c-de77-4b9f-94ba-28421c2ea419",
-      "title": "The Transmigrated Mage Life in Another World, Becoming the Strongest in the World with the Knowledge of the Original Story"
+      "title": "The Transmigrated Mage Life in Another World, Becoming the Strongest in the World with the Knowledge of the Original Story",
+      "coverUrl": "https://uploads.mangadex.org/covers/3f14383c-de77-4b9f-94ba-28421c2ea419/82f82f3a-8434-4abf-8cf3-dbd762edbc39.jpg.256.jpg",
+      "localCover": "./covers/rec-12.jpg"
     },
     {
       "id": "22ec995c-969a-4642-b184-b112b199f7de",
-      "title": "Martial Streamer"
+      "title": "Martial Streamer",
+      "coverUrl": "https://uploads.mangadex.org/covers/22ec995c-969a-4642-b184-b112b199f7de/b599194c-ad55-425f-b49e-5cf47eeddd80.jpg.256.jpg",
+      "localCover": "./covers/rec-13.jpg"
     },
     {
       "id": "4298001b-f28b-490d-a220-ec8d8c23bf93",
-      "title": "I Tamed the Male Lead's Father"
+      "title": "I Tamed the Male Lead's Father",
+      "coverUrl": "https://uploads.mangadex.org/covers/4298001b-f28b-490d-a220-ec8d8c23bf93/291ccdc8-6a2d-445e-a158-1d9df7fa9ed9.jpg.256.jpg",
+      "localCover": "./covers/rec-14.jpg"
+    },
+    {
+      "id": "73776ecc-0eaa-43d9-806e-81e027bfe0ce",
+      "title": "The Gamer: Fantasia",
+      "coverUrl": "https://uploads.mangadex.org/covers/73776ecc-0eaa-43d9-806e-81e027bfe0ce/5e1851a6-3664-41de-a9a8-7794a1ee8711.jpg.256.jpg",
+      "localCover": "./covers/rec-15.jpg"
     },
     {
       "id": "5c4ed3a8-7806-4bae-bdc3-87965eea0c31",
-      "title": "The Emperor's Partner"
+      "title": "The Emperor's Partner",
+      "coverUrl": "https://uploads.mangadex.org/covers/5c4ed3a8-7806-4bae-bdc3-87965eea0c31/039cdac8-8b1a-40f4-a1ad-45280bba6db2.jpg.256.jpg",
+      "localCover": "./covers/rec-16.jpg"
     },
     {
       "id": "57be8062-ba85-4812-9cd8-dc89bb1549a1",
-      "title": "The Tyrant's Tranquilizer (Promo)"
+      "title": "The Tyrant's Tranquilizer (Promo)",
+      "coverUrl": "https://uploads.mangadex.org/covers/57be8062-ba85-4812-9cd8-dc89bb1549a1/98ddf20f-514a-4ee4-b874-fc3424583340.jpg.256.jpg",
+      "localCover": "./covers/rec-17.jpg"
     }
   ]
 }

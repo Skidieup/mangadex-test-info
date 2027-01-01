@@ -53,18 +53,26 @@ async function main() {
     .filter((rel) => rel.type === "manga" && rel.id && rel.id !== MANGA_ID)
     .map((rel) => rel.id);
 
-  const uniqueRecIds = [...new Set(recIds)].slice(0, 15);
+  const uniqueRecIds = [...new Set(recIds)].slice(0, 18);
   let recommendations = [];
   if (uniqueRecIds.length) {
     const params = new URLSearchParams();
     uniqueRecIds.forEach((id) => params.append("ids[]", id));
+    params.append("includes[]", "cover_art");
     params.set("limit", String(uniqueRecIds.length));
     try {
       const recManga = await getJson(`${API}/manga?${params.toString()}`);
-      recommendations = (recManga.data || []).map((m) => ({
-        id: m.id,
-        title: pickText(m.attributes?.title),
-      }));
+      recommendations = (recManga.data || []).map((m) => {
+        const coverRel = (m.relationships || []).find((r) => r.type === "cover_art");
+        const fileName = coverRel?.attributes?.fileName;
+        return {
+          id: m.id,
+          title: pickText(m.attributes?.title),
+          coverUrl: fileName
+            ? `https://uploads.mangadex.org/covers/${m.id}/${fileName}.256.jpg`
+            : null,
+        };
+      });
     } catch {
       recommendations = [];
     }

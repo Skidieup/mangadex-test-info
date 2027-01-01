@@ -22,10 +22,13 @@ jobs:
 
       - name: Fetch MangaDex JSON & Covers
         run: |
+          set -euo pipefail
           node fetch-mangadex.mjs > output.json
           node -e '
             const fs = require("fs");
-            const data = JSON.parse(fs.readFileSync("output.json", "utf8"));
+            const raw = fs.readFileSync("output.json", "utf8").trim();
+            if (!raw) throw new Error("output.json is empty — check MANGA_ID in fetch-mangadex.mjs");
+            const data = JSON.parse(raw);
             fs.mkdirSync("covers", { recursive: true });
 
             async function download(url, dest) {

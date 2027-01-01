@@ -1,560 +1,462 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pick Me Up, Infinite Gacha</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>18+ &amp; Manga Search</title>
+
+  <!-- Google Fonts: Geist & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons & Bootstrap Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
   <style>
-    :root {
-      --bg: #0b0d12;
-      --surface: #131720;
-      --surface-2: #191e2a;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #f97316;
-      --accent-ink: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html, body {
+    * {
       margin: 0;
       padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    .hero {
-      position: relative;
-      height: 290px;
-      overflow: hidden;
-      background: #11151f;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-bg {
-      position: absolute;
-      inset: -28px;
-      background-size: cover;
-      background-position: center 22%;
-      filter: blur(20px) brightness(0.42) saturate(1.2);
-      transform: scale(1.08);
-    }
-    .hero-fade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(11,13,18,0.2) 0%, rgba(11,13,18,0.92) 82%, var(--bg) 100%);
-    }
-
-    .page {
-      max-width: 1240px;
-      margin: -185px auto 72px;
-      padding: 0 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .top-header {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 24px;
-      align-items: end;
-      margin-bottom: 24px;
-    }
-    @media (max-width: 760px) {
-      .top-header { grid-template-columns: 1fr; align-items: start; margin-top: -120px; }
-      .cover-card { max-width: 210px; }
-    }
-
-    .cover-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 20px 45px rgba(0,0,0,0.55);
-      cursor: zoom-in;
-    }
-    .cover-card img {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      display: block;
-    }
-    .zoom-badge {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(11, 13, 18, 0.82);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px;
-      display: inline-flex;
-    }
-
-    .title-area h1 {
-      margin: 0;
-      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
-    }
-    .alt-line {
-      margin: 8px 0 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      text-transform: capitalize;
-    }
-    .pill.accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .panel + .panel { margin-top: 16px; }
-
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .sec-head i, .sec-head svg { width: 15px; height: 15px; color: var(--accent); }
-
-    .meta-block { margin-bottom: 14px; }
-    .meta-block:last-child { margin-bottom: 0; }
-    .meta-val { font-size: 0.88rem; font-weight: 500; line-height: 1.5; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      color: #e5e7eb;
-    }
-
-    .links { display: flex; flex-wrap: wrap; gap: 7px; }
-    .ext-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .ext-link:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .ext-link i, .ext-link svg { width: 13px; height: 13px; }
-
-    .desc {
-      margin: 0;
-      font-size: 0.93rem;
-      line-height: 1.72;
-      color: #d1d5db;
-      white-space: pre-line;
-    }
-
-    .covers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 12px;
-    }
-    .cover-tile {
-      position: relative;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
-      cursor: zoom-in;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .cover-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .cover-tile img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
-    .cover-caption {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 5px 6px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: linear-gradient(180deg, transparent, rgba(11,13,18,0.92));
-      color: #f9fafb;
-      text-align: center;
-    }
-
-    .recs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
-    }
-    .rec-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: zoom-in;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .rec-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .rec-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #0f131b; }
-    .rec-body { padding: 8px 10px; }
-    .rec-title { font-size: 0.8rem; font-weight: 600; line-height: 1.35; }
-    .rec-id { font-size: 0.68rem; color: var(--muted); margin-top: 3px; word-break: break-all; }
-
-    .empty { color: var(--muted); font-size: 0.84rem; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(5, 7, 11, 0.9);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-inner {
-      position: relative;
-      max-width: min(92vw, 760px);
-      max-height: 90vh;
+    body {
+      background-color: #101010;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
+      padding: 18vh 20px 56px;
+      transition: padding-top 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.has-expanded { padding-top: 6vh; }
+
+    .search-shell {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 999px;
+      padding: 0;
+      gap: 0;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      transition:
+        max-width 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.2s ease,
+        gap 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.3s ease;
+    }
+
+    body.has-expanded .search-shell {
+      max-width: 880px;
+      padding: 2px;
+      gap: 6px;
+      border-radius: 22px;
+      background: #171717;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+    }
+
+    .search-bar-card {
+      background: #1E1E1E;
+      border-radius: 999px;
+      overflow: hidden;
+      transition: border-radius 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.has-expanded .search-bar-card,
+    body.has-image .search-bar-card { border-radius: 20px; }
+
+    .search-bar {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px 0 15px;
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .lightbox-inner img {
-      max-width: 100%;
-      max-height: 80vh;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+
+    .search-icon-left {
+      color: #777777;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .lightbox-caption { font-size: 0.88rem; color: #e5e7eb; font-weight: 500; }
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f4f4f5;
+      caret-color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .search-input::placeholder { font-family: 'Poppins', sans-serif; color: #777777; }
+
+    .bar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .bar-icon-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: #777777;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      line-height: 1;
+      transition: color 0.15s ease, background 0.15s ease;
     }
+
+    .bar-icon-btn:hover { color: #b5b5b5; background: rgba(255, 255, 255, 0.06); }
+    .clear-btn { display: none; font-size: 16px; }
+    body.has-input .clear-btn, body.has-image .clear-btn { display: inline-flex; }
+    .filter-btn { font-size: 24px; }
+
+    .image-preview-wrap {
+      display: none;
+      position: relative;
+      width: 56px;
+      height: 56px;
+      margin: 10px 0 2px 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    .image-preview-wrap.is-visible { display: block; }
+    .image-preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .image-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      border: none;
+      background: transparent;
+      color: #8A8A8E;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .filter-menu {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      position: absolute;
+      top: 52px;
+      right: 0;
+      min-width: 205px;
+      padding: 8px;
+      border-radius: 18px;
+      background: #050505;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+      z-index: 40;
+    }
+
+    body.has-expanded .filter-menu { top: 54px; right: 2px; }
+    .filter-menu.is-open { display: flex; }
+
+    .filter-option {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: #f4f4f5;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-option:hover { background: #1a1a1a; }
+    .filter-option.is-selected { background: #1e1e1e; }
+    .filter-option .check-icon { display: none; font-size: 16px; }
+    .filter-option.is-selected .check-icon { display: inline-flex; }
+
+    .results-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      border-radius: 20px;
+      background: #1E1E1E;
+    }
+
+    body.has-expanded .results-drawer { grid-template-rows: 1fr; }
+    .results-inner { overflow: hidden; }
+    .results-scroll { max-height: 62vh; overflow-y: auto; padding: 14px 16px 16px; }
+    .results-scroll::-webkit-scrollbar { width: 5px; }
+    .results-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    @keyframes cardSmoothReveal {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+    .media-card {
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      border-radius: 9px;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: cardSmoothReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      min-width: 0;
+    }
+
+    .media-card:hover { transform: scale(1.015) translateY(-1px); }
+    .media-card:hover .media-info { background: rgba(255, 255, 255, 0.08); }
+
+    .cover-thumb-box {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 130px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #141416;
+    }
+
+    .cover-thumb-box.is-scene { flex: 0 0 124px; width: 124px; height: 82px; align-self: center; }
+    .cover-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .cover-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      background: #252528; color: #6b6b73; font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    }
+
+    .media-info {
+      flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .info-top { display: flex; flex-direction: column; gap: 3px; }
+    .media-tag { font-size: 0.64rem; font-weight: 700; color: rgba(255, 255, 255, 0.56); text-transform: uppercase; }
+    .media-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .media-overview {
+      font-size: 0.76rem; line-height: 1.38; color: rgba(255, 255, 255, 0.7);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px;
+    }
+
+    .media-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 0.7rem; color: rgba(255, 255, 255, 0.6); margin-top: 6px; }
+    .status-badge { background: rgba(255, 255, 255, 0.92); color: #101010; border-radius: 3px; height: 15px; padding: 0 4.5px; font-size: 0.6rem; font-weight: 800; display: inline-flex; align-items: center; }
+    .count-badge { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.9); border-radius: 3px; height: 15px; padding: 0 4.5px; font-size: 0.6rem; font-weight: 700; display: inline-flex; align-items: center; }
+
+    .state-msg { padding: 28px 16px; text-align: center; color: #777777; font-size: 13px; }
+    .skeleton-box { background: #28282b; border-radius: 4px; animation: pulse 1.5s infinite ease-in-out; }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="hero-fade"></div>
-  </header>
 
-  <div class="page">
-    <div class="top-header">
-      <div class="cover-card" id="mainCoverCard" title="Click to enlarge">
-        <img id="mainCover" alt="Cover image" />
-        <span class="zoom-badge"><i data-lucide="maximize-2"></i></span>
+  <main class="search-shell">
+    <div class="search-bar-card">
+      <div id="imagePreviewWrap" class="image-preview-wrap">
+        <img id="imagePreview" alt="Preview" />
+        <button id="imageRemoveBtn" class="image-remove-btn" type="button" aria-label="Remove image">
+          <i class="bi bi-x-circle-fill"></i>
+        </button>
       </div>
 
-      <div class="title-area">
-        <h1 id="title">Loading...</h1>
-        <div class="alt-line" id="altTitles"></div>
-        <div class="badges">
-          <span class="pill accent"><i data-lucide="activity"></i><span id="status">—</span></span>
-          <span class="pill"><i data-lucide="calendar"></i><span id="date">—</span></span>
+      <div class="search-bar">
+        <span class="search-icon-left">
+          <i data-lucide="search" style="width: 17px; height: 17px; stroke-width: 2.2;"></i>
+        </span>
+
+        <input id="searchInput" class="search-input" type="text" placeholder="Search" autocomplete="off" spellcheck="false" />
+
+        <div class="bar-actions">
+          <button id="clearBtn" class="bar-icon-btn clear-btn" type="button" title="Clear" aria-label="Clear search">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+
+          <button id="filterBtn" class="bar-icon-btn filter-btn" type="button" title="Filter" aria-label="Filter" aria-haspopup="listbox" aria-expanded="false">
+            <i class="bi bi-filter"></i>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="layout">
-      <aside>
-        <div class="panel">
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="pen-tool"></i>Authors</h2>
-            <div class="meta-val" id="authors">—</div>
-          </div>
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="brush"></i>Artists</h2>
-            <div class="meta-val" id="artists">—</div>
-          </div>
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="layers"></i>Format</h2>
-            <div class="chips" id="format"></div>
-          </div>
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="sparkles"></i>Genres</h2>
-            <div class="chips" id="genres"></div>
-          </div>
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="tag"></i>Themes</h2>
-            <div class="chips" id="themes"></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="book-open"></i>Read or Buy</h2>
-            <div class="links" id="readOrBuy"></div>
-          </div>
-          <div class="meta-block">
-            <h2 class="sec-head"><i data-lucide="bookmark"></i>Track</h2>
-            <div class="links" id="track"></div>
-          </div>
-        </div>
-      </aside>
-
-      <main>
-        <section class="panel">
-          <h2 class="sec-head"><i data-lucide="align-left"></i>Description</h2>
-          <p class="desc" id="description"></p>
-        </section>
-
-        <section class="panel">
-          <h2 class="sec-head"><i data-lucide="images"></i>Cover Images</h2>
-          <div class="covers-grid" id="coverGallery"></div>
-        </section>
-
-        <section class="panel">
-          <h2 class="sec-head"><i data-lucide="thumbs-up"></i>Recommendations</h2>
-          <div class="recs-grid" id="recommendations"></div>
-        </section>
-      </main>
+    <div id="filterMenu" class="filter-menu" role="listbox">
+      <button type="button" class="filter-option is-selected" data-scope="all">
+        <span>All</span>
+        <i class="bi bi-check2 check-icon"></i>
+      </button>
+      <button type="button" class="filter-option" data-scope="adult">
+        <span>18+</span>
+        <i class="bi bi-check2 check-icon"></i>
+      </button>
+      <button type="button" class="filter-option" data-scope="manga">
+        <span>Manga</span>
+        <i class="bi bi-check2 check-icon"></i>
+      </button>
+      <button type="button" id="uploadTrigger" class="filter-option">
+        <span>Search by Image</span>
+      </button>
     </div>
-  </div>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close"><i data-lucide="x"></i></button>
-    <div class="lightbox-inner">
-      <img id="lightboxImg" alt="Enlarged cover" />
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+    <input id="fileInput" type="file" accept="image/*" hidden />
+
+    <div class="results-drawer" id="resultsDrawer">
+      <div class="results-inner">
+        <div class="results-scroll" id="resultsArea"></div>
+      </div>
     </div>
-  </div>
+  </main>
 
   <script>
-    const TRACK_URLS = {
-      anilist: (v) => `https://anilist.co/manga/${v}`,
-      myanimelist: (v) => `https://myanimelist.net/manga/${v}`,
-      mangaupdates: (v) => `https://www.mangaupdates.com/series/${v}`,
-      animeplanet: (v) => `https://www.anime-planet.com/manga/${v}`,
-      novelupdates: (v) => `https://www.novelupdates.com/series/${v}`,
-      kitsu: (v) => `https://kitsu.app/manga/${v}`,
-    };
+    lucide.createIcons();
 
-    const READ_BUY_LABELS = {
-      raw: "Raw",
-      engtl: "English TL",
-      bw: "BookWalker",
-      amz: "Amazon",
-      ebj: "eBookJapan",
-      cdj: "CDJapan",
-    };
+    const KITSU_ANIME = "https://kitsu.io/api/edge/anime";
+    const KITSU_MANGA = "https://kitsu.io/api/edge/manga";
+    const TRACE_MOE_API = "https://api.trace.moe/search?anilistInfo";
+    const KEYLESS_UPLOAD_API = "https://api.pixelvault.dev/v1/images"; // keyless up to 5 MB; subject to CORS/retention
 
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const NO_IMAGE_HTML = `
+      <div class="cover-placeholder">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>No Image</span>
+      </div>
+    `;
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const filterBtn = document.getElementById("filterBtn");
+    const filterMenu = document.getElementById("filterMenu");
+    const uploadTrigger = document.getElementById("uploadTrigger");
+    const fileInput = document.getElementById("fileInput");
+    const imagePreviewWrap = document.getElementById("imagePreviewWrap");
+    const imagePreview = document.getElementById("imagePreview");
+    const imageRemoveBtn = document.getElementById("imageRemoveBtn");
+    const resultsArea = document.getElementById("resultsArea");
+
+    let controller = null;
+    let timer = null;
+    let selectedImageFile = null;
+    let previewObjectUrl = null;
+    let activeScope = "all";
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function toUrl(val) {
-      if (!val || typeof val !== "string") return null;
-      return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+    function setExpanded(open) { document.body.classList.toggle("has-expanded", open); }
+    function syncInputState() { document.body.classList.toggle("has-input", searchInput.value.length > 0); }
+
+    function formatTime(seconds) {
+      if (typeof seconds !== "number" || Number.isNaN(seconds)) return "";
+      return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
     }
 
-    function openLightbox(src, caption) {
-      if (!src) return;
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxCaption").textContent = caption || "";
-      document.getElementById("lightbox").classList.add("open");
+    function clearSelectedImage() {
+      selectedImageFile = null;
+      fileInput.value = "";
+      if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
+      imagePreview.removeAttribute("src");
+      imagePreviewWrap.classList.remove("is-visible");
+      document.body.classList.remove("has-image");
     }
 
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
+    async function cacheImageBestEffort(file) {
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch(KEYLESS_UPLOAD_API, { method: "POST", body: fd });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.url) return data.url;
+        }
+      } catch {}
+      return URL.createObjectURL(file);
     }
 
-    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-    document.getElementById("lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "lightbox") closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    function renderChips(el, items) {
-      const list = Array.isArray(items) ? items.filter(Boolean) : [];
-      el.innerHTML = list.length
-        ? list.map((x) => `<span class="chip">${esc(x)}</span>`).join("")
-        : `<span class="empty">None</span>`;
+    async function setSelectedImage(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      clearSelectedImage();
+      selectedImageFile = file;
+      previewObjectUrl = await cacheImageBestEffort(file);
+      imagePreview.src = previewObjectUrl;
+      imagePreviewWrap.classList.add("is-visible");
+      document.body.classList.add("has-image");
     }
 
-    function renderLinks(el, entries) {
-      const list = entries.filter((e) => e.url);
-      el.innerHTML = list.length
-        ? list.map((e) => `<a class="ext-link" href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.label)}<i data-lucide="external-link"></i></a>`).join("")
-        : `<span class="empty">None</span>`;
+    function isAdultEntry(entry) {
+      const attr = entry.attributes || {};
+      return Boolean(attr.nsfw) || attr.ageRating === "R18";
     }
 
-    function render(data) {
-      document.title = data.title || "Manga Info";
-      document.getElementById("title").textContent = data.title || "Untitled";
-      document.getElementById("altTitles").textContent = (data.alternativeTitles || []).join(" • ");
-      document.getElementById("status").textContent = data.status || "—";
-      document.getElementById("date").textContent = data.date ?? "—";
-      document.getElementById("authors").textContent = (data.authors || []).join(", ") || "—";
-      document.getElementById("artists").textContent = (data.artists || []).join(", ") || "—";
-      document.getElementById("description").textContent = data.description || "No description.";
+    function attachFallbackHandlers() {
+      resultsArea.querySelectorAll("img.cover-thumb").forEach((img) => {
+        img.addEventListener("error", () => {
+          img.replaceWith(document.createRange().createContextualFragment(NO_IMAGE_HTML));
+        }, { once: true });
+      });
+    }
 
-      renderChips(document.getElementById("format"), data.format);
-      renderChips(document.getElementById("genres"), data.genres);
-      renderChips(document.getElementById("themes"), data.themes);
+    function renderSkeletons(isScene = false) {
+      resultsArea.innerHTML = `<div class="grid">` + Array.from({ length: 6 }).map(() => `
+        <div class="media-card" style="pointer-events: none;">
+          <div class="cover-thumb-box ${isScene ? "is-scene" : ""} skeleton-box"></div>
+          <div class="media-info">
+            <div class="info-top" style="gap: 7px;">
+              <div class="skeleton-box" style="width: 56px; height: 10px;"></div>
+              <div class="skeleton-box" style="width: 80%; height: 14px;"></div>
+              <div class="skeleton-box" style="width: 100%; height: 32px;"></div>
+            </div>
+            <div class="skeleton-box" style="width: 112px; height: 14px;"></div>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
 
-      const rb = data.readOrBuy || {};
-      renderLinks(
-        document.getElementById("readOrBuy"),
-        Object.entries(READ_BUY_LABELS).map(([k, label]) => ({ label, url: toUrl(rb[k]) }))
-      );
-
-      const tr = data.track || {};
-      renderLinks(
-        document.getElementById("track"),
-        Object.entries(TRACK_URLS).map(([k, fn]) => ({
-          label: k.charAt(0).toUpperCase() + k.slice(1),
-          url: tr[k] ? fn(tr[k]) : null,
-        }))
-      );
-
-      const covers = (data.coverImages || [])
-        .map((c) => ({ ...c, src: c.localUrl || c.url }))
-        .filter((c) => c.src && !c.src.endsWith("/undefined") && !c.src.endsWith("/null"));
-
-      const mainCover = document.getElementById("mainCover");
-      const heroBg = document.getElementById("heroBg");
-      const gallery = document.getElementById("coverGallery");
-
-      if (covers.length) {
-        let idx = 0;
-        const applyMain = (i) => {
-          idx = i;
-          mainCover.src = covers[i].src;
-          heroBg.style.backgroundImage = `url("${covers[i].src}")`;
-        };
-        applyMain(0);
-        mainCover.onerror = () => {
-          if (idx + 1 < covers.length) applyMain(idx + 1);
-        };
-        document.getElementById("mainCoverCard").onclick = () =>
-          openLightbox(mainCover.src, `${data.title || "Cover"} — Vol ${covers[idx].volume ?? "—"}`);
-
-        gallery.innerHTML = covers.map((c, i) => `
-          <button class="cover-tile" type="button" data-i="${i}">
-            <img src="${esc(c.src)}" alt="Cover ${i + 1}" loading="lazy" />
-            <div class="cover-caption">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</div>
-          </button>
-        `).join("");
-
-        gallery.querySelectorAll(".cover-tile").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const c = covers[Number(btn.dataset.i)];
-            openLightbox(c.src, `${data.title || "Cover"} — Vol ${c.volume ?? "—"}`);
-          });
-        });
-      } else {
-        gallery.innerHTML = `<span class="empty">No cover images</span>`;
+    function renderTextResults(items) {
+      if (!items.length) {
+        resultsArea.innerHTML = `<div class="state-msg">No ${activeScope === "adult" ? "18+" : activeScope} results found.</div>`;
+        return;
       }
 
-      const recs = data.recommendations || [];
-      const recsEl = document.getElementById("recommendations");
-      recsEl.innerHTML = recs.length
-        ? recs.map((r, i) => {
-            const src = r.localCover || r.coverUrl || "";
-            return `
-              <div class="rec-card" data-i="${i}">
-                ${src ? `<img src="${esc(src)}" alt="${esc(r.title || "Recommendation")}" loading="lazy" />` : ""}
-                <div class="rec-body">
-                  <div class="rec-title">${esc(r.title || "Untitled")}</div>
-                  <div class="rec-id">${esc(r.id || "")}</div>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<span class="empty">No recommendations</span>`;
-
-      recsEl.querySelectorAll(".rec-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const r = recs[Number(card.dataset.i)];
-          const src = r?.localCover || r?.coverUrl;
-          if (src) openLightbox(src, r.title || "Recommendation");
-        });
-      });
-
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    fetch("./output.json", { cache: "no-store" })
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then(render)
-      .catch((err) => {
-        document.getElementById("title").textContent = "Failed to load output.json";
-        document.getElementById("description").textContent = String(err);
-        if (window.lucide) window.lucide.createIcons();
-      });
-  </script>
-</body>
-</html>
+      resultsArea.innerHTML = `<div class="grid">` + items.map((entry, idx) => {
+        const attr = entry.attributes || {};
+        const isAnime = entry.type === "anime";
+        const title = esc(attr.canonicalTitle || "Untitled");
+        const desc = esc((attr.synopsis || "No synopsis available.").replace(/\s+/g, " ").trim());
+        const coverUrl = attr.posterImage?.medium || attr.posterImage?.small || attr.posterImage?.original || "";
+        const tag = isAdultEntry(entry) ? "18+" : (attr.subtype || entry.type || "").toUpperCase();
+        const status = (attr.status || "").toUpperCase();
+        const year = attr.startDate ? attr.startDate.slice(0, 4) : "";
+        const count

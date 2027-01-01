@@ -1,118 +1,75 @@
-// Replace with the exact Nano Machine UUID from MangaDex
-const MANGA_ID = "REPLACE_WITH_NANO_MACHINE_MANGADEX_UUID";
-const API = "https://api.mangadex.org";
+name: Fetch Nano Machine Data
 
-async function getJson(url) {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "NodeMangaDexFetcher/1.0" },
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.json();
-}
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
 
-function pickText(obj = {}) {
-  return obj.en || obj["ko-ro"] || obj.ko || Object.values(obj)[0] || null;
-}
+permissions:
+  contents: write
 
-async function main() {
-  const mangaUrl =
-    `${API}/manga/${MANGA_ID}` +
-    `?includes[]=author&includes[]=artist&includes[]=cover_art`;
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  const [{ data: manga }, recRes, coversRes] = await Promise.all([
-    getJson(mangaUrl),
-    getJson(`${API}/manga/${MANGA_ID}/recommendation`).catch(() => ({ data: [] })),
-    getJson(`${API}/cover?manga[]=${MANGA_ID}&limit=100`).catch(() => ({ data: [] })),
-  ]);
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
-  const attr = manga.attributes;
-  const rels = manga.relationships || [];
+      - name: Fetch MangaDex JSON & Covers
+        run: |
+          set -euo pipefail
+          node fetch-mangadex.mjs > output.json
+          node -e '
+            const fs = require("fs");
+            const raw = fs.readFileSync("output.json", "utf8").trim();
+            if (!raw) throw new Error("output.json is empty — check MANGA_ID in fetch-mangadex.mjs");
+            const data = JSON.parse(raw);
+            fs.mkdirSync("covers", { recursive: true });
 
-  const authors = rels
-    .filter((r) => r.type === "author")
-    .map((r) => r.attributes?.name)
-    .filter(Boolean);
+            async function download(url, dest) {
+              if (!url) return null;
+              try {
+                const res = await fetch(url, {
+                  headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" },
+                });
+                if (!res.ok) return null;
+                const buf = Buffer.from(await res.arrayBuffer());
+                fs.writeFileSync(dest, buf);
+                return `./${dest}`;
+              } catch {
+                return null;
+              }
+            }
 
-  const artists = rels
-    .filter((r) => r.type === "artist")
-    .map((r) => r.attributes?.name)
-    .filter(Boolean);
+            (async () => {
+              const covers = (data.coverImages || []).slice(0, 24);
+              for (let i = 0; i < covers.length; i++) {
+                const ext = (covers[i].url.split(".").pop() || "jpg").split("?")[0];
+                const local = await download(covers[i].url, `covers/cover-${i}.${ext}`);
+                if (local) covers[i].localUrl = local;
+              }
+              data.coverImages = covers;
 
-  const tagsByGroup = (group) =>
-    attr.tags
-      .filter((t) => t.attributes?.group === group)
-      .map((t) => t.attributes?.name?.en)
-      .filter(Boolean);
+              const recs = data.recommendations || [];
+              for (let i = 0; i < recs.length; i++) {
+                const local = await download(recs[i].coverUrl, `covers/rec-${i}.jpg`);
+                if (local) recs[i].localCover = local;
+              }
+              data.recommendations = recs;
 
-  const coverImages = (coversRes.data || []).map((c) => ({
-    volume: c.attributes?.volume ?? null,
-    url: `https://uploads.mangadex.org/covers/${MANGA_ID}/${c.attributes?.fileName}`,
-  }));
+              fs.writeFileSync("output.json", JSON.stringify(data, null, 2));
+            })();
+          '
 
-  const recIds = (recRes.data || [])
-    .flatMap((r) => r.relationships || [])
-    .filter((rel) => rel.type === "manga" && rel.id && rel.id !== MANGA_ID)
-    .map((rel) => rel.id);
-
-  const uniqueRecIds = [...new Set(recIds)].slice(0, 18);
-  let recommendations = [];
-  if (uniqueRecIds.length) {
-    const params = new URLSearchParams();
-    uniqueRecIds.forEach((id) => params.append("ids[]", id));
-    params.append("includes[]", "cover_art");
-    params.set("limit", String(uniqueRecIds.length));
-    try {
-      const recManga = await getJson(`${API}/manga?${params.toString()}`);
-      recommendations = (recManga.data || []).map((m) => {
-        const coverRel = (m.relationships || []).find((r) => r.type === "cover_art");
-        const fileName = coverRel?.attributes?.fileName;
-        return {
-          id: m.id,
-          title: pickText(m.attributes?.title),
-          coverUrl: fileName
-            ? `https://uploads.mangadex.org/covers/${m.id}/${fileName}.256.jpg`
-            : null,
-        };
-      });
-    } catch {
-      recommendations = [];
-    }
-  }
-
-  const links = attr.links || {};
-
-  const output = {
-    title: pickText(attr.title),
-    alternativeTitles: (attr.altTitles || []).flatMap((t) => Object.values(t)),
-    authors,
-    artists,
-    genres: tagsByGroup("genre"),
-    themes: tagsByGroup("theme"),
-    format: tagsByGroup("format"),
-    readOrBuy: {
-      raw: links.raw ?? null,
-      engtl: links.engtl ?? null,
-      bw: links.bw ?? null,
-      amz: links.amz ?? null,
-      ebj: links.ebj ?? null,
-      cdj: links.cdj ?? null,
-    },
-    track: {
-      anilist: links.al ?? null,
-      myanimelist: links.mal ?? null,
-      mangaupdates: links.mu ?? null,
-      animeplanet: links.ap ?? null,
-      novelupdates: links.nu ?? null,
-      kitsu: links.kt ?? null,
-    },
-    description: pickText(attr.description),
-    status: attr.status,
-    date: attr.year ?? null,
-    coverImages,
-    recommendations,
-  };
-
-  console.log(JSON.stringify(output, null, 2));
-}
-
-main().catch(console.error);
+      - name: Commit output.json & covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output.json covers
+          git diff --staged --quiet || git commit -m "Update Nano Machine output.json and covers"
+          git push

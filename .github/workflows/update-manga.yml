@@ -35,7 +35,9 @@ jobs:
                 const ext = (url.split(".").pop() || "jpg").split("?")[0];
                 const file = `covers/cover-${i}.${ext}`;
                 try {
-                  const res = await fetch(url, { headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" } });
+                  const res = await fetch(url, {
+                    headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" },
+                  });
                   if (!res.ok) continue;
                   const buf = Buffer.from(await res.arrayBuffer());
                   fs.writeFileSync(file, buf);

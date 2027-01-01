@@ -1,5 +1,4 @@
-// Replace with the exact Nano Machine UUID from MangaDex
-const MANGA_ID = "REPLACE_WITH_NANO_MACHINE_MANGADEX_UUID";
+const MANGA_ID = "6e4805a6-75ab-462d-883c-4ddedb8e4df6";
 const API = "https://api.mangadex.org";
 
 async function getJson(url) {
@@ -39,15 +38,17 @@ async function main() {
     .filter(Boolean);
 
   const tagsByGroup = (group) =>
-    attr.tags
+    (attr.tags || [])
       .filter((t) => t.attributes?.group === group)
       .map((t) => t.attributes?.name?.en)
       .filter(Boolean);
 
-  const coverImages = (coversRes.data || []).map((c) => ({
-    volume: c.attributes?.volume ?? null,
-    url: `https://uploads.mangadex.org/covers/${MANGA_ID}/${c.attributes?.fileName}`,
-  }));
+  const coverImages = (coversRes.data || [])
+    .filter((c) => c.attributes?.fileName)
+    .map((c) => ({
+      volume: c.attributes?.volume ?? null,
+      url: `https://uploads.mangadex.org/covers/${MANGA_ID}/${c.attributes.fileName}`,
+    }));
 
   const recIds = (recRes.data || [])
     .flatMap((r) => r.relationships || [])
@@ -115,4 +116,7 @@ async function main() {
   console.log(JSON.stringify(output, null, 2));
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

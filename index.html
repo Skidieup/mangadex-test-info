@@ -3,96 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>18+ &amp; Manga Search</title>
+  <title>MangaDex + AniList Search</title>
 
-  <!-- Google Fonts: Geist & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons & Bootstrap Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Geist', 'Poppins', system-ui, sans-serif; }
     body {
-      background-color: #101010;
-      color: #ffffff;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      background: #101010;
+      color: #fff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 18vh 20px 56px;
-      transition: padding-top 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 16vh 20px 56px;
+      transition: padding-top 0.3s ease;
     }
-
-    body.has-expanded { padding-top: 6vh; }
+    body.has-expanded { padding-top: 5vh; }
 
     .search-shell {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      border-radius: 999px;
-      padding: 0;
-      gap: 0;
+      max-width: 380px;
       display: flex;
       flex-direction: column;
-      background: transparent;
-      transition:
-        max-width 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-        border-radius 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-        padding 0.2s ease,
-        gap 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.3s ease;
+      transition: max-width 0.3s ease;
     }
-
     body.has-expanded .search-shell {
-      max-width: 880px;
+      max-width: 920px;
       padding: 2px;
       gap: 6px;
       border-radius: 22px;
       background: #171717;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
     }
 
     .search-bar-card {
       background: #1E1E1E;
       border-radius: 999px;
       overflow: hidden;
-      transition: border-radius 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    body.has-expanded .search-bar-card,
-    body.has-image .search-bar-card { border-radius: 20px; }
+    body.has-expanded .search-bar-card { border-radius: 20px; }
 
     .search-bar {
-      width: 100%;
-      min-height: 44px;
-      padding: 0 12px 0 15px;
+      min-height: 46px;
+      padding: 0 12px 0 16px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-
-    .search-icon-left {
-      color: #777777;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .search-icon-left { color: #777; display: inline-flex; }
     .search-input {
       flex: 1;
       min-width: 0;
@@ -100,363 +64,346 @@
       border: none;
       outline: none;
       color: #f4f4f5;
-      caret-color: #ffffff;
       font-family: 'Poppins', sans-serif;
       font-size: 14px;
-      line-height: 1.3;
     }
+    .search-input::placeholder { color: #777; }
 
-    .search-input::placeholder { font-family: 'Poppins', sans-serif; color: #777777; }
-
-    .bar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-
+    .bar-actions { display: flex; align-items: center; gap: 4px; }
     .bar-icon-btn {
-      width: 28px;
-      height: 28px;
-      border: none;
-      background: transparent;
-      color: #777777;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 30px; height: 30px; border: none; background: transparent;
+      color: #888; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer;
-      line-height: 1;
-      transition: color 0.15s ease, background 0.15s ease;
     }
-
-    .bar-icon-btn:hover { color: #b5b5b5; background: rgba(255, 255, 255, 0.06); }
-    .clear-btn { display: none; font-size: 16px; }
-    body.has-input .clear-btn, body.has-image .clear-btn { display: inline-flex; }
-    .filter-btn { font-size: 24px; }
-
-    .image-preview-wrap {
-      display: none;
-      position: relative;
-      width: 56px;
-      height: 56px;
-      margin: 10px 0 2px 15px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #141414;
-    }
-
-    .image-preview-wrap.is-visible { display: block; }
-    .image-preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .image-remove-btn {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      border: none;
-      background: transparent;
-      color: #8A8A8E;
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1;
-    }
+    .bar-icon-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .clear-btn { display: none; }
+    body.has-input .clear-btn { display: inline-flex; }
 
     .filter-menu {
       display: none;
       flex-direction: column;
       gap: 3px;
       position: absolute;
-      top: 52px;
-      right: 0;
-      min-width: 205px;
+      top: 54px;
+      right: 2px;
+      min-width: 180px;
       padding: 8px;
-      border-radius: 18px;
+      border-radius: 16px;
       background: #050505;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
       z-index: 40;
     }
-
-    body.has-expanded .filter-menu { top: 54px; right: 2px; }
     .filter-menu.is-open { display: flex; }
-
     .filter-option {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: #f4f4f5;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%; padding: 10px 14px; border: none; border-radius: 11px;
+      background: transparent; color: #f4f4f5; font-size: 13.5px; font-weight: 700;
+      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
-
-    .filter-option:hover { background: #1a1a1a; }
-    .filter-option.is-selected { background: #1e1e1e; }
-    .filter-option .check-icon { display: none; font-size: 16px; }
+    .filter-option:hover, .filter-option.is-selected { background: #1e1e1e; }
+    .filter-option .check-icon { display: none; }
     .filter-option.is-selected .check-icon { display: inline-flex; }
 
     .results-drawer {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: grid-template-rows 0.3s ease;
       overflow: hidden;
       border-radius: 20px;
       background: #1E1E1E;
     }
-
     body.has-expanded .results-drawer { grid-template-rows: 1fr; }
     .results-inner { overflow: hidden; }
-    .results-scroll { max-height: 62vh; overflow-y: auto; padding: 14px 16px 16px; }
-    .results-scroll::-webkit-scrollbar { width: 5px; }
-    .results-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    .results-scroll { max-height: 72vh; overflow-y: auto; padding: 16px; }
 
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-
-    @keyframes cardSmoothReveal {
-      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
 
     .media-card {
       display: flex;
       gap: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 10px;
       cursor: pointer;
-      border-radius: 9px;
-      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-      animation: cardSmoothReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      min-width: 0;
     }
+    .media-card:hover { background: rgba(255,255,255,0.07); }
 
-    .media-card:hover { transform: scale(1.015) translateY(-1px); }
-    .media-card:hover .media-info { background: rgba(255, 255, 255, 0.08); }
-
-    .cover-thumb-box {
-      flex: 0 0 92px;
-      width: 92px;
-      height: 130px;
-      border-radius: 6px;
+    .cover-box {
+      flex: 0 0 88px;
+      width: 88px;
+      height: 128px;
+      border-radius: 8px;
       overflow: hidden;
       background: #141416;
     }
+    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .cover-thumb-box.is-scene { flex: 0 0 124px; width: 124px; height: 82px; align-self: center; }
-    .cover-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .cover-placeholder {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-      background: #252528; color: #6b6b73; font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    .media-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .media-tag { font-size: 0.65rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; }
+    .media-title { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .media-desc {
+      font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .media-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.72rem; color: #94a3b8; }
+    .badge { background: rgba(255,255,255,0.12); color: #f8fafc; padding: 2px 7px; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .badge.adult { background: #ef4444; color: #fff; }
 
-    .media-info {
-      flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
+    .state-msg { text-align: center; color: #888; padding: 28px 12px; font-size: 13.5px; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 99;
     }
-
-    .info-top { display: flex; flex-direction: column; gap: 3px; }
-    .media-tag { font-size: 0.64rem; font-weight: 700; color: rgba(255, 255, 255, 0.56); text-transform: uppercase; }
-    .media-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .media-overview {
-      font-size: 0.76rem; line-height: 1.38; color: rgba(255, 255, 255, 0.7);
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px;
-    }
-
-    .media-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 0.7rem; color: rgba(255, 255, 255, 0.6); margin-top: 6px; }
-    .status-badge { background: rgba(255, 255, 255, 0.92); color: #101010; border-radius: 3px; height: 15px; padding: 0 4.5px; font-size: 0.6rem; font-weight: 800; display: inline-flex; align-items: center; }
-    .count-badge { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.9); border-radius: 3px; height: 15px; padding: 0 4.5px; font-size: 0.6rem; font-weight: 700; display: inline-flex; align-items: center; }
-
-    .state-msg { padding: 28px 16px; text-align: center; color: #777777; font-size: 13px; }
-    .skeleton-box { background: #28282b; border-radius: 4px; animation: pulse 1.5s infinite ease-in-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(92vw, 560px); max-height: 85vh; border-radius: 12px; }
   </style>
 </head>
 <body>
-
   <main class="search-shell">
     <div class="search-bar-card">
-      <div id="imagePreviewWrap" class="image-preview-wrap">
-        <img id="imagePreview" alt="Preview" />
-        <button id="imageRemoveBtn" class="image-remove-btn" type="button" aria-label="Remove image">
-          <i class="bi bi-x-circle-fill"></i>
-        </button>
-      </div>
-
       <div class="search-bar">
-        <span class="search-icon-left">
-          <i data-lucide="search" style="width: 17px; height: 17px; stroke-width: 2.2;"></i>
-        </span>
-
-        <input id="searchInput" class="search-input" type="text" placeholder="Search" autocomplete="off" spellcheck="false" />
-
+        <span class="search-icon-left"><i data-lucide="search" style="width:17px;height:17px;"></i></span>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search MangaDex (auto-matched to AniList covers)" autocomplete="off" />
         <div class="bar-actions">
-          <button id="clearBtn" class="bar-icon-btn clear-btn" type="button" title="Clear" aria-label="Clear search">
-            <i class="bi bi-x-circle-fill"></i>
-          </button>
-
-          <button id="filterBtn" class="bar-icon-btn filter-btn" type="button" title="Filter" aria-label="Filter" aria-haspopup="listbox" aria-expanded="false">
-            <i class="bi bi-filter"></i>
-          </button>
+          <button id="clearBtn" class="bar-icon-btn clear-btn" type="button" aria-label="Clear"><i class="bi bi-x-circle-fill"></i></button>
+          <button id="filterBtn" class="bar-icon-btn" type="button" aria-label="Filter"><i class="bi bi-filter"></i></button>
         </div>
       </div>
     </div>
 
-    <div id="filterMenu" class="filter-menu" role="listbox">
-      <button type="button" class="filter-option is-selected" data-scope="all">
-        <span>All</span>
-        <i class="bi bi-check2 check-icon"></i>
-      </button>
-      <button type="button" class="filter-option" data-scope="adult">
-        <span>18+</span>
-        <i class="bi bi-check2 check-icon"></i>
-      </button>
-      <button type="button" class="filter-option" data-scope="manga">
-        <span>Manga</span>
-        <i class="bi bi-check2 check-icon"></i>
-      </button>
-      <button type="button" id="uploadTrigger" class="filter-option">
-        <span>Search by Image</span>
-      </button>
+    <div id="filterMenu" class="filter-menu">
+      <button type="button" class="filter-option is-selected" data-rating="all"><span>All</span><i class="bi bi-check2 check-icon"></i></button>
+      <button type="button" class="filter-option" data-rating="safe"><span>Safe</span><i class="bi bi-check2 check-icon"></i></button>
+      <button type="button" class="filter-option" data-rating="adult"><span>18+</span><i class="bi bi-check2 check-icon"></i></button>
     </div>
 
-    <input id="fileInput" type="file" accept="image/*" hidden />
-
-    <div class="results-drawer" id="resultsDrawer">
+    <div class="results-drawer">
       <div class="results-inner">
         <div class="results-scroll" id="resultsArea"></div>
       </div>
     </div>
   </main>
 
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Enlarged cover" /></div>
+
   <script>
     lucide.createIcons();
 
-    const KITSU_ANIME = "https://kitsu.io/api/edge/anime";
-    const KITSU_MANGA = "https://kitsu.io/api/edge/manga";
-    const TRACE_MOE_API = "https://api.trace.moe/search?anilistInfo";
-    const KEYLESS_UPLOAD_API = "https://api.pixelvault.dev/v1/images"; // keyless up to 5 MB; subject to CORS/retention
-
-    const NO_IMAGE_HTML = `
-      <div class="cover-placeholder">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-        <span>No Image</span>
-      </div>
-    `;
+    const MD_API = "https://api.mangadex.org/manga";
+    const AL_API = "https://graphql.anilist.co";
 
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
     const filterBtn = document.getElementById("filterBtn");
     const filterMenu = document.getElementById("filterMenu");
-    const uploadTrigger = document.getElementById("uploadTrigger");
-    const fileInput = document.getElementById("fileInput");
-    const imagePreviewWrap = document.getElementById("imagePreviewWrap");
-    const imagePreview = document.getElementById("imagePreview");
-    const imageRemoveBtn = document.getElementById("imageRemoveBtn");
     const resultsArea = document.getElementById("resultsArea");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
 
-    let controller = null;
+    let activeRating = "all";
     let timer = null;
-    let selectedImageFile = null;
-    let previewObjectUrl = null;
-    let activeScope = "all";
+    let controller = null;
+    const alCache = new Map();
 
-    function esc(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function pickTitle(attr) {
+      const t = attr?.title || {};
+      return t.en || t["en-ro"] || t["ko-ro"] || t.ja || Object.values(t)[0] || "Untitled";
     }
 
-    function setExpanded(open) { document.body.classList.toggle("has-expanded", open); }
-    function syncInputState() { document.body.classList.toggle("has-input", searchInput.value.length > 0); }
-
-    function formatTime(seconds) {
-      if (typeof seconds !== "number" || Number.isNaN(seconds)) return "";
-      return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+    function pickDesc(attr) {
+      const d = attr?.description || {};
+      return d.en || Object.values(d)[0] || "No description.";
     }
 
-    function clearSelectedImage() {
-      selectedImageFile = null;
-      fileInput.value = "";
-      if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
-      imagePreview.removeAttribute("src");
-      imagePreviewWrap.classList.remove("is-visible");
-      document.body.classList.remove("has-image");
-    }
-
-    async function cacheImageBestEffort(file) {
-      try {
-        const fd = new FormData();
-        fd.append("file", file);
-        const res = await fetch(KEYLESS_UPLOAD_API, { method: "POST", body: fd });
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.url) return data.url;
-        }
-      } catch {}
-      return URL.createObjectURL(file);
-    }
-
-    async function setSelectedImage(file) {
-      if (!file || !file.type.startsWith("image/")) return;
-      clearSelectedImage();
-      selectedImageFile = file;
-      previewObjectUrl = await cacheImageBestEffort(file);
-      imagePreview.src = previewObjectUrl;
-      imagePreviewWrap.classList.add("is-visible");
-      document.body.classList.add("has-image");
-    }
-
-    function isAdultEntry(entry) {
-      const attr = entry.attributes || {};
-      return Boolean(attr.nsfw) || attr.ageRating === "R18";
-    }
-
-    function attachFallbackHandlers() {
-      resultsArea.querySelectorAll("img.cover-thumb").forEach((img) => {
-        img.addEventListener("error", () => {
-          img.replaceWith(document.createRange().createContextualFragment(NO_IMAGE_HTML));
-        }, { once: true });
+    async function fetchAniListById(id) {
+      const key = `id:${id}`;
+      if (alCache.has(key)) return alCache.get(key);
+      const query = `query ($id: Int) { Media(id: $id, type: MANGA) { id title { english romaji native } coverImage { large extraLarge } } }`;
+      const res = await fetch(AL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, variables: { id: Number(id) } }),
       });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const media = json?.data?.Media || null;
+      alCache.set(key, media);
+      return media;
     }
 
-    function renderSkeletons(isScene = false) {
-      resultsArea.innerHTML = `<div class="grid">` + Array.from({ length: 6 }).map(() => `
-        <div class="media-card" style="pointer-events: none;">
-          <div class="cover-thumb-box ${isScene ? "is-scene" : ""} skeleton-box"></div>
-          <div class="media-info">
-            <div class="info-top" style="gap: 7px;">
-              <div class="skeleton-box" style="width: 56px; height: 10px;"></div>
-              <div class="skeleton-box" style="width: 80%; height: 14px;"></div>
-              <div class="skeleton-box" style="width: 100%; height: 32px;"></div>
-            </div>
-            <div class="skeleton-box" style="width: 112px; height: 14px;"></div>
-          </div>
-        </div>
-      `).join("") + `</div>`;
+    async function matchAniListByTitle(title, altTitles = []) {
+      const key = `q:${norm(title)}`;
+      if (alCache.has(key)) return alCache.get(key);
+      const query = `query ($search: String) { Page(perPage: 5) { media(type: MANGA, search: $search, sort: SEARCH_MATCH) { id title { english romaji native } coverImage { large extraLarge } } } }`;
+      const res = await fetch(AL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, variables: { search: title } }),
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const candidates = json?.data?.Page?.media || [];
+      if (!candidates.length) return null;
+
+      const targets = [title, ...altTitles].map(norm).filter(Boolean);
+      let best = candidates[0];
+      let bestScore = -1;
+
+      for (const m of candidates) {
+        const names = [m.title?.english, m.title?.romaji, m.title?.native].map(norm).filter(Boolean);
+        let score = 0;
+        for (const t of targets) {
+          for (const n of names) {
+            if (n === t) score = Math.max(score, 100);
+            else if (n.includes(t) || t.includes(n)) score = Math.max(score, 70);
+          }
+        }
+        if (score > bestScore) { bestScore = score; best = m; }
+      }
+
+      alCache.set(key, best);
+      return best;
     }
 
-    function renderTextResults(items) {
-      if (!items.length) {
-        resultsArea.innerHTML = `<div class="state-msg">No ${activeScope === "adult" ? "18+" : activeScope} results found.</div>`;
+    async function resolveAniListCover(attr, title) {
+      const alId = attr?.links?.al;
+      const altTitles = (attr?.altTitles || []).flatMap((o) => Object.values(o));
+      let media = null;
+      if (alId && /^\d+$/.test(String(alId))) {
+        media = await fetchAniListById(alId).catch(() => null);
+      }
+      if (!media) {
+        media = await matchAniListByTitle(title, altTitles).catch(() => null);
+      }
+      return {
+        alId: media?.id || alId || null,
+        cover: media?.coverImage?.large || media?.coverImage?.extraLarge || "",
+        fullCover: media?.coverImage?.extraLarge || media?.coverImage?.large || "",
+      };
+    }
+
+    async function runSearch(raw) {
+      const q = raw.trim();
+      if (!q) {
+        document.body.classList.remove("has-expanded");
+        resultsArea.innerHTML = "";
         return;
       }
 
-      resultsArea.innerHTML = `<div class="grid">` + items.map((entry, idx) => {
-        const attr = entry.attributes || {};
-        const isAnime = entry.type === "anime";
-        const title = esc(attr.canonicalTitle || "Untitled");
-        const desc = esc((attr.synopsis || "No synopsis available.").replace(/\s+/g, " ").trim());
-        const coverUrl = attr.posterImage?.medium || attr.posterImage?.small || attr.posterImage?.original || "";
-        const tag = isAdultEntry(entry) ? "18+" : (attr.subtype || entry.type || "").toUpperCase();
-        const status = (attr.status || "").toUpperCase();
-        const year = attr.startDate ? attr.startDate.slice(0, 4) : "";
-        const count
+      if (controller) controller.abort();
+      controller = new AbortController();
+      document.body.classList.add("has-expanded");
+      resultsArea.innerHTML = `<div class="state-msg">Searching MangaDex &amp; matching AniList covers...</div>`;
+
+      const params = new URLSearchParams();
+      params.set("title", q);
+      params.set("limit", "10");
+      if (activeRating === "safe") {
+        params.append("contentRating[]", "safe");
+        params.append("contentRating[]", "suggestive");
+      } else if (activeRating === "adult") {
+        params.append("contentRating[]", "erotica");
+        params.append("contentRating[]", "pornographic");
+      } else {
+        ["safe", "suggestive", "erotica", "pornographic"].forEach((r) => params.append("contentRating[]", r));
+      }
+
+      try {
+        const res = await fetch(`${MD_API}?${params.toString()}`, { signal: controller.signal });
+        if (!res.ok) throw new Error(`MangaDex HTTP ${res.status}`);
+        const json = await res.json();
+        const items = json.data || [];
+
+        if (!items.length) {
+          resultsArea.innerHTML = `<div class="state-msg">No results found.</div>`;
+          return;
+        }
+
+        const enriched = await Promise.all(
+          items.map(async (item) => {
+            const attr = item.attributes || {};
+            const title = pickTitle(attr);
+            const al = await resolveAniListCover(attr, title);
+            return { id: item.id, attr, title, al };
+          })
+        );
+
+        resultsArea.innerHTML = `<div class="grid">` + enriched.map(({ id, attr, title, al }) => {
+          const rating = attr.contentRating || "safe";
+          const isAdult = rating === "pornographic" || rating === "erotica";
+          const status = attr.status || "—";
+          const year = attr.year || "—";
+          const desc = pickDesc(attr).replace(/\s+/g, " ").trim();
+
+          return `
+            <div class="media-card" data-full="${esc(al.fullCover || al.cover)}">
+              <div class="cover-box">
+                ${al.cover ? `<img src="${esc(al.cover)}" alt="${esc(title)}" loading="lazy" />` : ""}
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-tag">${al.alId ? `AniList #${esc(al.alId)}` : "MangaDex"}</div>
+                  <div class="media-title">${esc(title)}</div>
+                  <div class="media-desc">${esc(desc)}</div>
+                </div>
+                <div class="media-meta">
+                  <span class="badge ${isAdult ? "adult" : ""}">${esc(isAdult ? "18+" : rating)}</span>
+                  <span>${esc(status)}</span>
+                  <span>${esc(year)}</span>
+                  <span>${esc(id.slice(0, 8))}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+
+        resultsArea.querySelectorAll(".media-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const src = card.dataset.full;
+            if (!src) return;
+            lightboxImg.src = src;
+            lightbox.classList.add("open");
+          });
+        });
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        resultsArea.innerHTML = `<div class="state-msg">${esc(err.message)}</div>`;
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      document.body.classList.toggle("has-input", searchInput.value.length > 0);
+      clearTimeout(timer);
+      timer = setTimeout(() => runSearch(searchInput.value), 350);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      document.body.classList.remove("has-input", "has-expanded");
+      resultsArea.innerHTML = "";
+    });
+
+    filterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      filterMenu.classList.toggle("is-open");
+    });
+
+    document.addEventListener("click", () => filterMenu.classList.remove("is-open"));
+
+    filterMenu.querySelectorAll(".filter-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRating = btn.dataset.rating;
+        filterMenu.querySelectorAll(".filter-option").forEach((b) => b.classList.toggle("is-selected", b === btn));
+        if (searchInput.value.trim()) runSearch(searchInput.value);
+      });
+    });
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  </script>
+</body>
+</html>

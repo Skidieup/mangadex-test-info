@@ -20,13 +20,37 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Fetch MangaDex JSON
-        run: node fetch-mangadex.mjs > output.json
+      - name: Fetch MangaDex JSON & Covers
+        run: |
+          node fetch-mangadex.mjs > output.json
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("output.json", "utf8"));
+            fs.mkdirSync("covers", { recursive: true });
+            (async () => {
+              const list = (data.coverImages || []).slice(0, 20);
+              for (let i = 0; i < list.length; i++) {
+                const url = list[i].url;
+                if (!url) continue;
+                const ext = (url.split(".").pop() || "jpg").split("?")[0];
+                const file = `covers/cover-${i}.${ext}`;
+                try {
+                  const res = await fetch(url, { headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" } });
+                  if (!res.ok) continue;
+                  const buf = Buffer.from(await res.arrayBuffer());
+                  fs.writeFileSync(file, buf);
+                  list[i].localUrl = `./${file}`;
+                } catch {}
+              }
+              data.coverImages = list;
+              fs.writeFileSync("output.json", JSON.stringify(data, null, 2));
+            })();
+          '
 
-      - name: Commit output.json
+      - name: Commit output.json & covers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output.json
-          git diff --staged --quiet || git commit -m "Update output.json"
+          git add output.json covers
+          git diff --staged --quiet || git commit -m "Update output.json and covers"
           git push

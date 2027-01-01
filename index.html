@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pick Me Up, Infinite Gacha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e1320;
-      --surface-2: #151c2e;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #191e2a;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --accent-ink: #ffffff;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -20,153 +25,279 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
     }
 
     .hero {
       position: relative;
-      height: 300px;
+      height: 290px;
       overflow: hidden;
+      background: #11151f;
       border-bottom: 1px solid var(--border);
-      background: #0b101b;
     }
     .hero-bg {
       position: absolute;
-      inset: -24px;
+      inset: -28px;
       background-size: cover;
-      background-position: center 25%;
-      filter: blur(18px) saturate(1.25) brightness(0.45);
+      background-position: center 22%;
+      filter: blur(20px) brightness(0.42) saturate(1.2);
       transform: scale(1.08);
     }
     .hero-fade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,9,15,0.25) 0%, rgba(7,9,15,0.88) 78%, var(--bg) 100%);
+      background: linear-gradient(180deg, rgba(11,13,18,0.2) 0%, rgba(11,13,18,0.92) 82%, var(--bg) 100%);
     }
 
-    .container {
-      max-width: 1280px;
-      margin: -165px auto 64px;
+    .page {
+      max-width: 1240px;
+      margin: -185px auto 72px;
       padding: 0 20px;
       position: relative;
       z-index: 2;
+    }
+
+    .top-header {
       display: grid;
-      grid-template-columns: 250px minmax(0, 1fr) 320px;
+      grid-template-columns: 220px 1fr;
       gap: 24px;
-      align-items: start;
+      align-items: end;
+      margin-bottom: 24px;
     }
-    @media (max-width: 1080px) {
-      .container { grid-template-columns: 220px minmax(0, 1fr); }
-      .rail { grid-column: 1 / -1; position: static !important; }
-    }
-    @media (max-width: 720px) {
-      .container { grid-template-columns: 1fr; margin-top: -110px; }
-      .cover-wrap { max-width: 240px; }
+    @media (max-width: 760px) {
+      .top-header { grid-template-columns: 1fr; align-items: start; margin-top: -120px; }
+      .cover-card { max-width: 210px; }
     }
 
-    .card {
-      background: var(--surface);
+    .cover-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: var(--surface);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+      cursor: zoom-in;
     }
-
-    .cover-wrap img {
+    .cover-card img {
       width: 100%;
       aspect-ratio: 2 / 3;
       object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       display: block;
-      background: var(--surface-2);
     }
-
-    .title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; }
-    .alt-titles { margin: 8px 0 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-
-    .section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-    .meta-val { font-size: 0.96rem; font-weight: 600; color: var(--text); }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      background: var(--surface-2);
+    .zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(11, 13, 18, 0.82);
       border: 1px solid var(--border);
-      color: #dbeafe;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px;
+      display: inline-flex;
     }
 
-    .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .link-pill {
+    .title-area h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .alt-line {
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.86rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+    .pill.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
       font-weight: 600;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .panel + .panel { margin-top: 16px; }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sec-head i, .sec-head svg { width: 15px; height: 15px; color: var(--accent); }
+
+    .meta-block { margin-bottom: 14px; }
+    .meta-block:last-child { margin-bottom: 0; }
+    .meta-val { font-size: 0.88rem; font-weight: 500; line-height: 1.5; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
       color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .link-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ext-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .ext-link i, .ext-link svg { width: 13px; height: 13px; }
 
-    .desc { margin: 0; color: #cbd5e1; line-height: 1.68; font-size: 0.96rem; white-space: pre-line; }
+    .desc {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: #d1d5db;
+      white-space: pre-line;
+    }
 
     .covers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 12px;
     }
-    .cover-thumb {
+    .cover-tile {
+      position: relative;
       padding: 0;
-      border: 2px solid transparent;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
       background: var(--surface-2);
-      cursor: pointer;
-      position: relative;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .cover-thumb.active { border-color: var(--accent); }
-    .cover-thumb img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
-    .cover-vol {
+    .cover-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cover-tile img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .cover-caption {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      background: rgba(7, 9, 15, 0.82);
-      color: #e2e8f0;
-      font-size: 0.7rem;
-      padding: 2px 4px;
+      padding: 5px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: linear-gradient(180deg, transparent, rgba(11,13,18,0.92));
+      color: #f9fafb;
       text-align: center;
     }
 
-    .rail { position: sticky; top: 20px; }
-    .rec-list { display: flex; flex-direction: column; gap: 10px; }
-    .rec-item {
+    .recs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .rec-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .rec-title { font-size: 0.92rem; font-weight: 600; color: var(--text); }
-    .rec-id { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; margin-top: 3px; word-break: break-all; }
-    .empty { color: var(--muted); font-size: 0.88rem; }
+    .rec-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .rec-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #0f131b; }
+    .rec-body { padding: 8px 10px; }
+    .rec-title { font-size: 0.8rem; font-weight: 600; line-height: 1.35; }
+    .rec-id { font-size: 0.68rem; color: var(--muted); margin-top: 3px; word-break: break-all; }
+
+    .empty { color: var(--muted); font-size: 0.84rem; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 7, 11, 0.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 760px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .lightbox-caption { font-size: 0.88rem; color: #e5e7eb; font-weight: 500; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -175,63 +306,86 @@
     <div class="hero-fade"></div>
   </header>
 
-  <main class="container">
-    <aside class="cover-wrap">
-      <img id="mainCover" alt="Cover image" />
-    </aside>
-
-    <section class="card">
-      <h1 class="title" id="title">Loading...</h1>
-      <div class="alt-titles" id="altTitles"></div>
-
-      <div class="meta-grid">
-        <div><div class="section-title">Status</div><div class="meta-val" id="status">—</div></div>
-        <div><div class="section-title">Date</div><div class="meta-val" id="date">—</div></div>
-        <div><div class="section-title">Authors</div><div class="meta-val" id="authors">—</div></div>
-        <div><div class="section-title">Artists</div><div class="meta-val" id="artists">—</div></div>
+  <div class="page">
+    <div class="top-header">
+      <div class="cover-card" id="mainCoverCard" title="Click to enlarge">
+        <img id="mainCover" alt="Cover image" />
+        <span class="zoom-badge"><i data-lucide="maximize-2"></i></span>
       </div>
 
-      <div class="section">
-        <div class="section-title">Format</div>
-        <div class="chips" id="format"></div>
+      <div class="title-area">
+        <h1 id="title">Loading...</h1>
+        <div class="alt-line" id="altTitles"></div>
+        <div class="badges">
+          <span class="pill accent"><i data-lucide="activity"></i><span id="status">—</span></span>
+          <span class="pill"><i data-lucide="calendar"></i><span id="date">—</span></span>
+        </div>
       </div>
+    </div>
 
-      <div class="section">
-        <div class="section-title">Genres</div>
-        <div class="chips" id="genres"></div>
-      </div>
+    <div class="layout">
+      <aside>
+        <div class="panel">
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="pen-tool"></i>Authors</h2>
+            <div class="meta-val" id="authors">—</div>
+          </div>
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="brush"></i>Artists</h2>
+            <div class="meta-val" id="artists">—</div>
+          </div>
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="layers"></i>Format</h2>
+            <div class="chips" id="format"></div>
+          </div>
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="sparkles"></i>Genres</h2>
+            <div class="chips" id="genres"></div>
+          </div>
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="tag"></i>Themes</h2>
+            <div class="chips" id="themes"></div>
+          </div>
+        </div>
 
-      <div class="section">
-        <div class="section-title">Themes</div>
-        <div class="chips" id="themes"></div>
-      </div>
+        <div class="panel">
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="book-open"></i>Read or Buy</h2>
+            <div class="links" id="readOrBuy"></div>
+          </div>
+          <div class="meta-block">
+            <h2 class="sec-head"><i data-lucide="bookmark"></i>Track</h2>
+            <div class="links" id="track"></div>
+          </div>
+        </div>
+      </aside>
 
-      <div class="section">
-        <div class="section-title">Read or Buy</div>
-        <div class="links-row" id="readOrBuy"></div>
-      </div>
+      <main>
+        <section class="panel">
+          <h2 class="sec-head"><i data-lucide="align-left"></i>Description</h2>
+          <p class="desc" id="description"></p>
+        </section>
 
-      <div class="section">
-        <div class="section-title">Track</div>
-        <div class="links-row" id="track"></div>
-      </div>
+        <section class="panel">
+          <h2 class="sec-head"><i data-lucide="images"></i>Cover Images</h2>
+          <div class="covers-grid" id="coverGallery"></div>
+        </section>
 
-      <div class="section">
-        <div class="section-title">Description</div>
-        <p class="desc" id="description"></p>
-      </div>
+        <section class="panel">
+          <h2 class="sec-head"><i data-lucide="thumbs-up"></i>Recommendations</h2>
+          <div class="recs-grid" id="recommendations"></div>
+        </section>
+      </main>
+    </div>
+  </div>
 
-      <div class="section">
-        <div class="section-title">Cover Images</div>
-        <div class="covers-grid" id="coverGallery"></div>
-      </div>
-    </section>
-
-    <aside class="card rail">
-      <div class="section-title">Recommendations</div>
-      <div class="rec-list" id="recommendations"></div>
-    </aside>
-  </main>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close"><i data-lucide="x"></i></button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="Enlarged cover" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
 
   <script>
     const TRACK_URLS = {
@@ -252,11 +406,33 @@
       cdj: "CDJapan",
     };
 
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
     function toUrl(val) {
       if (!val || typeof val !== "string") return null;
-      if (/^https?:\/\//i.test(val)) return val;
-      return `https://${val}`;
+      return /^https?:\/\//i.test(val) ? val : `https://${val}`;
     }
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
 
     function renderChips(el, items) {
       const list = Array.isArray(items) ? items.filter(Boolean) : [];
@@ -265,25 +441,11 @@
         : `<span class="empty">None</span>`;
     }
 
-    function renderLinks(el, entries, primaryKey) {
-      const items = entries.filter((e) => e.url);
-      el.innerHTML = items.length
-        ? items.map((e) => `<a class="link-pill ${e.key === primaryKey ? "primary" : ""}" href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.label)}</a>`).join("")
-        : `<span class="empty">No links listed</span>`;
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function setActiveCover(url, idx) {
-      const mainImg = document.getElementById("mainCover");
-      const heroBg = document.getElementById("heroBg");
-      mainImg.src = url;
-      heroBg.style.backgroundImage = `url("${url}")`;
-      document.querySelectorAll(".cover-thumb").forEach((btn, i) => {
-        btn.classList.toggle("active", i === idx);
-      });
+    function renderLinks(el, entries) {
+      const list = entries.filter((e) => e.url);
+      el.innerHTML = list.length
+        ? list.map((e) => `<a class="ext-link" href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.label)}<i data-lucide="external-link"></i></a>`).join("")
+        : `<span class="empty">None</span>`;
     }
 
     function render(data) {
@@ -303,47 +465,51 @@
       const rb = data.readOrBuy || {};
       renderLinks(
         document.getElementById("readOrBuy"),
-        Object.entries(READ_BUY_LABELS).map(([k, label]) => ({ key: k, label, url: toUrl(rb[k]) })),
-        "raw"
+        Object.entries(READ_BUY_LABELS).map(([k, label]) => ({ label, url: toUrl(rb[k]) }))
       );
 
       const tr = data.track || {};
       renderLinks(
         document.getElementById("track"),
         Object.entries(TRACK_URLS).map(([k, fn]) => ({
-          key: k,
           label: k.charAt(0).toUpperCase() + k.slice(1),
           url: tr[k] ? fn(tr[k]) : null,
-        })),
-        null
+        }))
       );
 
       const covers = (data.coverImages || [])
-        .map((c) => ({ ...c, displayUrl: c.localUrl || c.url }))
-        .filter((c) => c.displayUrl && !c.displayUrl.endsWith("/undefined") && !c.displayUrl.endsWith("/null"));
+        .map((c) => ({ ...c, src: c.localUrl || c.url }))
+        .filter((c) => c.src && !c.src.endsWith("/undefined") && !c.src.endsWith("/null"));
 
+      const mainCover = document.getElementById("mainCover");
+      const heroBg = document.getElementById("heroBg");
       const gallery = document.getElementById("coverGallery");
+
       if (covers.length) {
-        const mainImg = document.getElementById("mainCover");
-        let currentIdx = 0;
-        setActiveCover(covers[0].displayUrl, 0);
-        mainImg.onerror = () => {
-          currentIdx += 1;
-          if (currentIdx < covers.length) setActiveCover(covers[currentIdx].displayUrl, currentIdx);
+        let idx = 0;
+        const applyMain = (i) => {
+          idx = i;
+          mainCover.src = covers[i].src;
+          heroBg.style.backgroundImage = `url("${covers[i].src}")`;
         };
+        applyMain(0);
+        mainCover.onerror = () => {
+          if (idx + 1 < covers.length) applyMain(idx + 1);
+        };
+        document.getElementById("mainCoverCard").onclick = () =>
+          openLightbox(mainCover.src, `${data.title || "Cover"} — Vol ${covers[idx].volume ?? "—"}`);
 
         gallery.innerHTML = covers.map((c, i) => `
-          <button class="cover-thumb ${i === 0 ? "active" : ""}" type="button" data-idx="${i}" title="Volume ${esc(c.volume ?? "—")}">
-            <img src="${esc(c.displayUrl)}" alt="Cover ${i + 1}" loading="lazy" />
-            <span class="cover-vol">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</span>
+          <button class="cover-tile" type="button" data-i="${i}">
+            <img src="${esc(c.src)}" alt="Cover ${i + 1}" loading="lazy" />
+            <div class="cover-caption">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</div>
           </button>
         `).join("");
 
-        gallery.querySelectorAll(".cover-thumb").forEach((btn) => {
+        gallery.querySelectorAll(".cover-tile").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            currentIdx = idx;
-            setActiveCover(covers[idx].displayUrl, idx);
+            const c = covers[Number(btn.dataset.i)];
+            openLightbox(c.src, `${data.title || "Cover"} — Vol ${c.volume ?? "—"}`);
           });
         });
       } else {
@@ -351,15 +517,31 @@
       }
 
       const recs = data.recommendations || [];
-      const recEl = document.getElementById("recommendations");
-      recEl.innerHTML = recs.length
-        ? recs.map((r) => `
-            <div class="rec-item">
-              <div class="rec-title">${esc(r.title || "Untitled")}</div>
-              <div class="rec-id">${esc(r.id || "")}</div>
-            </div>
-          `).join("")
-        : `<div class="empty">No recommendations</div>`;
+      const recsEl = document.getElementById("recommendations");
+      recsEl.innerHTML = recs.length
+        ? recs.map((r, i) => {
+            const src = r.localCover || r.coverUrl || "";
+            return `
+              <div class="rec-card" data-i="${i}">
+                ${src ? `<img src="${esc(src)}" alt="${esc(r.title || "Recommendation")}" loading="lazy" />` : ""}
+                <div class="rec-body">
+                  <div class="rec-title">${esc(r.title || "Untitled")}</div>
+                  <div class="rec-id">${esc(r.id || "")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<span class="empty">No recommendations</span>`;
+
+      recsEl.querySelectorAll(".rec-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const r = recs[Number(card.dataset.i)];
+          const src = r?.localCover || r?.coverUrl;
+          if (src) openLightbox(src, r.title || "Recommendation");
+        });
+      });
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     fetch("./output.json", { cache: "no-store" })
@@ -371,6 +553,7 @@
       .catch((err) => {
         document.getElementById("title").textContent = "Failed to load output.json";
         document.getElementById("description").textContent = String(err);
+        if (window.lucide) window.lucide.createIcons();
       });
   </script>
 </body>

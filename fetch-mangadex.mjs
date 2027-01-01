@@ -1,4 +1,5 @@
-const MANGA_ID = "58167656-a065-4b49-b499-bd73d00555d5";
+// Replace with the exact Nano Machine UUID from MangaDex
+const MANGA_ID = "REPLACE_WITH_NANO_MACHINE_MANGADEX_UUID";
 const API = "https://api.mangadex.org";
 
 async function getJson(url) {

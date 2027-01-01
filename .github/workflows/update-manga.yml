@@ -27,24 +27,38 @@ jobs:
             const fs = require("fs");
             const data = JSON.parse(fs.readFileSync("output.json", "utf8"));
             fs.mkdirSync("covers", { recursive: true });
-            (async () => {
-              const list = (data.coverImages || []).slice(0, 20);
-              for (let i = 0; i < list.length; i++) {
-                const url = list[i].url;
-                if (!url) continue;
-                const ext = (url.split(".").pop() || "jpg").split("?")[0];
-                const file = `covers/cover-${i}.${ext}`;
-                try {
-                  const res = await fetch(url, {
-                    headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" },
-                  });
-                  if (!res.ok) continue;
-                  const buf = Buffer.from(await res.arrayBuffer());
-                  fs.writeFileSync(file, buf);
-                  list[i].localUrl = `./${file}`;
-                } catch {}
+
+            async function download(url, dest) {
+              if (!url) return null;
+              try {
+                const res = await fetch(url, {
+                  headers: { "User-Agent": "GitHubPagesMangaInfo/1.0" },
+                });
+                if (!res.ok) return null;
+                const buf = Buffer.from(await res.arrayBuffer());
+                fs.writeFileSync(dest, buf);
+                return `./${dest}`;
+              } catch {
+                return null;
               }
-              data.coverImages = list;
+            }
+
+            (async () => {
+              const covers = (data.coverImages || []).slice(0, 24);
+              for (let i = 0; i < covers.length; i++) {
+                const ext = (covers[i].url.split(".").pop() || "jpg").split("?")[0];
+                const local = await download(covers[i].url, `covers/cover-${i}.${ext}`);
+                if (local) covers[i].localUrl = local;
+              }
+              data.coverImages = covers;
+
+              const recs = data.recommendations || [];
+              for (let i = 0; i < recs.length; i++) {
+                const local = await download(recs[i].coverUrl, `covers/rec-${i}.jpg`);
+                if (local) recs[i].localCover = local;
+              }
+              data.recommendations = recs;
+
               fs.writeFileSync("output.json", JSON.stringify(data, null, 2));
             })();
           '

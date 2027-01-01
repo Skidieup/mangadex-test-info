@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MangaDex + AniList Search</title>
+  <title>MangaDex Search</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Geist', 'Poppins', system-ui, sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; }
     body {
       background: #101010;
       color: #fff;
@@ -21,7 +21,7 @@
       flex-direction: column;
       align-items: center;
       padding: 16vh 20px 56px;
-      transition: padding-top 0.3s ease;
+      transition: padding-top 0.28s ease;
     }
     body.has-expanded { padding-top: 5vh; }
 
@@ -31,10 +31,10 @@
       max-width: 380px;
       display: flex;
       flex-direction: column;
-      transition: max-width 0.3s ease;
+      transition: max-width 0.28s ease;
     }
     body.has-expanded .search-shell {
-      max-width: 920px;
+      max-width: 880px;
       padding: 2px;
       gap: 6px;
       border-radius: 22px;
@@ -64,7 +64,6 @@
       border: none;
       outline: none;
       color: #f4f4f5;
-      font-family: 'Poppins', sans-serif;
       font-size: 14px;
     }
     .search-input::placeholder { color: #777; }
@@ -86,7 +85,7 @@
       position: absolute;
       top: 54px;
       right: 2px;
-      min-width: 180px;
+      min-width: 170px;
       padding: 8px;
       border-radius: 16px;
       background: #050505;
@@ -96,7 +95,7 @@
     .filter-menu.is-open { display: flex; }
     .filter-option {
       width: 100%; padding: 10px 14px; border: none; border-radius: 11px;
-      background: transparent; color: #f4f4f5; font-size: 13.5px; font-weight: 700;
+      background: transparent; color: #f4f4f5; font-size: 13.5px; font-weight: 600;
       text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
     .filter-option:hover, .filter-option.is-selected { background: #1e1e1e; }
@@ -106,58 +105,38 @@
     .results-drawer {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
+      transition: grid-template-rows 0.28s ease;
       overflow: hidden;
       border-radius: 20px;
       background: #1E1E1E;
     }
     body.has-expanded .results-drawer { grid-template-rows: 1fr; }
     .results-inner { overflow: hidden; }
-    .results-scroll { max-height: 72vh; overflow-y: auto; padding: 16px; }
+    .results-scroll { max-height: 74vh; overflow-y: auto; padding: 16px; }
 
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
-
-    .media-card {
-      display: flex;
-      gap: 12px;
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.07);
       border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .media-card:hover { background: rgba(255,255,255,0.07); }
-
-    .cover-box {
-      flex: 0 0 88px;
-      width: 88px;
-      height: 128px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #141416;
-    }
-    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .media-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-    .media-tag { font-size: 0.65rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; }
-    .media-title { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .media-desc {
-      font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;
+    .item-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .item-alt { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-desc {
+      font-size: 12.5px; color: #cbd5e1; line-height: 1.5;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .media-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.72rem; color: #94a3b8; }
-    .badge { background: rgba(255,255,255,0.12); color: #f8fafc; padding: 2px 7px; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+    .badge { background: rgba(255,255,255,0.12); color: #f8fafc; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase; font-size: 10.5px; }
     .badge.adult { background: #ef4444; color: #fff; }
+    .item-link { color: #93c5fd; text-decoration: none; margin-left: auto; font-weight: 500; }
+    .item-link:hover { text-decoration: underline; }
 
     .state-msg { text-align: center; color: #888; padding: 28px 12px; font-size: 13.5px; }
-
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 99;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: min(92vw, 560px); max-height: 85vh; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -165,7 +144,7 @@
     <div class="search-bar-card">
       <div class="search-bar">
         <span class="search-icon-left"><i data-lucide="search" style="width:17px;height:17px;"></i></span>
-        <input id="searchInput" class="search-input" type="text" placeholder="Search MangaDex (auto-matched to AniList covers)" autocomplete="off" />
+        <input id="searchInput" class="search-input" type="text" placeholder="Search MangaDex..." autocomplete="off" />
         <div class="bar-actions">
           <button id="clearBtn" class="bar-icon-btn clear-btn" type="button" aria-label="Clear"><i class="bi bi-x-circle-fill"></i></button>
           <button id="filterBtn" class="bar-icon-btn" type="button" aria-label="Filter"><i class="bi bi-filter"></i></button>
@@ -186,28 +165,20 @@
     </div>
   </main>
 
-  <div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Enlarged cover" /></div>
-
   <script>
     lucide.createIcons();
 
     const MD_API = "https://api.mangadex.org/manga";
-    const AL_API = "https://graphql.anilist.co";
-
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
     const filterBtn = document.getElementById("filterBtn");
     const filterMenu = document.getElementById("filterMenu");
     const resultsArea = document.getElementById("resultsArea");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
 
     let activeRating = "all";
     let timer = null;
     let controller = null;
-    const alCache = new Map();
 
-    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     function pickTitle(attr) {
@@ -218,73 +189,6 @@
     function pickDesc(attr) {
       const d = attr?.description || {};
       return d.en || Object.values(d)[0] || "No description.";
-    }
-
-    async function fetchAniListById(id) {
-      const key = `id:${id}`;
-      if (alCache.has(key)) return alCache.get(key);
-      const query = `query ($id: Int) { Media(id: $id, type: MANGA) { id title { english romaji native } coverImage { large extraLarge } } }`;
-      const res = await fetch(AL_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, variables: { id: Number(id) } }),
-      });
-      if (!res.ok) return null;
-      const json = await res.json();
-      const media = json?.data?.Media || null;
-      alCache.set(key, media);
-      return media;
-    }
-
-    async function matchAniListByTitle(title, altTitles = []) {
-      const key = `q:${norm(title)}`;
-      if (alCache.has(key)) return alCache.get(key);
-      const query = `query ($search: String) { Page(perPage: 5) { media(type: MANGA, search: $search, sort: SEARCH_MATCH) { id title { english romaji native } coverImage { large extraLarge } } } }`;
-      const res = await fetch(AL_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, variables: { search: title } }),
-      });
-      if (!res.ok) return null;
-      const json = await res.json();
-      const candidates = json?.data?.Page?.media || [];
-      if (!candidates.length) return null;
-
-      const targets = [title, ...altTitles].map(norm).filter(Boolean);
-      let best = candidates[0];
-      let bestScore = -1;
-
-      for (const m of candidates) {
-        const names = [m.title?.english, m.title?.romaji, m.title?.native].map(norm).filter(Boolean);
-        let score = 0;
-        for (const t of targets) {
-          for (const n of names) {
-            if (n === t) score = Math.max(score, 100);
-            else if (n.includes(t) || t.includes(n)) score = Math.max(score, 70);
-          }
-        }
-        if (score > bestScore) { bestScore = score; best = m; }
-      }
-
-      alCache.set(key, best);
-      return best;
-    }
-
-    async function resolveAniListCover(attr, title) {
-      const alId = attr?.links?.al;
-      const altTitles = (attr?.altTitles || []).flatMap((o) => Object.values(o));
-      let media = null;
-      if (alId && /^\d+$/.test(String(alId))) {
-        media = await fetchAniListById(alId).catch(() => null);
-      }
-      if (!media) {
-        media = await matchAniListByTitle(title, altTitles).catch(() => null);
-      }
-      return {
-        alId: media?.id || alId || null,
-        cover: media?.coverImage?.large || media?.coverImage?.extraLarge || "",
-        fullCover: media?.coverImage?.extraLarge || media?.coverImage?.large || "",
-      };
     }
 
     async function runSearch(raw) {
@@ -298,11 +202,11 @@
       if (controller) controller.abort();
       controller = new AbortController();
       document.body.classList.add("has-expanded");
-      resultsArea.innerHTML = `<div class="state-msg">Searching MangaDex &amp; matching AniList covers...</div>`;
+      resultsArea.innerHTML = `<div class="state-msg">Searching MangaDex...</div>`;
 
       const params = new URLSearchParams();
       params.set("title", q);
-      params.set("limit", "10");
+      params.set("limit", "15");
       if (activeRating === "safe") {
         params.append("contentRating[]", "safe");
         params.append("contentRating[]", "suggestive");
@@ -314,7 +218,10 @@
       }
 
       try {
-        const res = await fetch(`${MD_API}?${params.toString()}`, { signal: controller.signal });
+        const res = await fetch(`${MD_API}?${params.toString()}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        });
         if (!res.ok) throw new Error(`MangaDex HTTP ${res.status}`);
         const json = await res.json();
         const items = json.data || [];
@@ -324,16 +231,10 @@
           return;
         }
 
-        const enriched = await Promise.all(
-          items.map(async (item) => {
-            const attr = item.attributes || {};
-            const title = pickTitle(attr);
-            const al = await resolveAniListCover(attr, title);
-            return { id: item.id, attr, title, al };
-          })
-        );
-
-        resultsArea.innerHTML = `<div class="grid">` + enriched.map(({ id, attr, title, al }) => {
+        resultsArea.innerHTML = `<div class="list">` + items.map((item) => {
+          const attr = item.attributes || {};
+          const title = pickTitle(attr);
+          const alts = (attr.altTitles || []).flatMap((o) => Object.values(o)).slice(0, 4).join(" • ");
           const rating = attr.contentRating || "safe";
           const isAdult = rating === "pornographic" || rating === "erotica";
           const status = attr.status || "—";
@@ -341,35 +242,19 @@
           const desc = pickDesc(attr).replace(/\s+/g, " ").trim();
 
           return `
-            <div class="media-card" data-full="${esc(al.fullCover || al.cover)}">
-              <div class="cover-box">
-                ${al.cover ? `<img src="${esc(al.cover)}" alt="${esc(title)}" loading="lazy" />` : ""}
-              </div>
-              <div class="media-info">
-                <div>
-                  <div class="media-tag">${al.alId ? `AniList #${esc(al.alId)}` : "MangaDex"}</div>
-                  <div class="media-title">${esc(title)}</div>
-                  <div class="media-desc">${esc(desc)}</div>
-                </div>
-                <div class="media-meta">
-                  <span class="badge ${isAdult ? "adult" : ""}">${esc(isAdult ? "18+" : rating)}</span>
-                  <span>${esc(status)}</span>
-                  <span>${esc(year)}</span>
-                  <span>${esc(id.slice(0, 8))}</span>
-                </div>
+            <div class="item">
+              <div class="item-title">${esc(title)}</div>
+              ${alts ? `<div class="item-alt">${esc(alts)}</div>` : ""}
+              <div class="item-desc">${esc(desc)}</div>
+              <div class="item-meta">
+                <span class="badge ${isAdult ? "adult" : ""}">${esc(isAdult ? "18+" : rating)}</span>
+                <span>${esc(status)}</span>
+                <span>${esc(year)}</span>
+                <a class="item-link" href="https://mangadex.org/title/${esc(item.id)}" target="_blank" rel="noopener noreferrer">MangaDex</a>
               </div>
             </div>
           `;
         }).join("") + `</div>`;
-
-        resultsArea.querySelectorAll(".media-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            const src = card.dataset.full;
-            if (!src) return;
-            lightboxImg.src = src;
-            lightbox.classList.add("open");
-          });
-        });
       } catch (err) {
         if (err.name === "AbortError") return;
         resultsArea.innerHTML = `<div class="state-msg">${esc(err.message)}</div>`;
@@ -402,8 +287,6 @@
         if (searchInput.value.trim()) runSearch(searchInput.value);
       });
     });
-
-    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   </script>
 </body>
 </html>

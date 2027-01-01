@@ -1,33 +1,37 @@
 {
-  "title": "Pick Me Up",
+  "title": "Nano Machine",
   "alternativeTitles": [
-    "Pick Me Up, Infinite Gacha",
-    "픽 미 업!",
-    "Pick Me Up!",
-    "PICK ME UP〜低レア★英雄の成り上がり〜",
-    "ピックミーアップ〜低レア★英雄の成り上がり〜",
-    "Pikku Mī Appu〜Tei Rea Eiyuu no Nariagari",
-    "Gacha infinito",
-    "Me Escolhe!",
-    "拿起我！"
+    "나노마신",
+    "某天成为魔神",
+    "奈米魔神",
+    "喇勞 魔神",
+    "Nano Mashin",
+    "Наномашины",
+    "ナノ魔神",
+    "นาโนมาชิน",
+    "Nanoroboty",
+    "Maluska Maszynka",
+    "Ngã Lão Ma Thần",
+    "Ma Thần Nano",
+    "Nano Machine"
   ],
   "authors": [
-    "Hermod (헤르모드)",
-    "U-Ne Cho (조우네)"
+    "Great H (현절무)",
+    "Hanjung Wolya (한중월야)"
   ],
   "artists": [
-    "REDICE Studio (레드아이스 스튜디오)",
-    "Wasakbasak (REDICE STUDIO)"
+    "GGBG (금강불괴)",
+    "REDICE Studio (레드아이스 스튜디오)"
   ],
   "genres": [
+    "Sci-Fi",
     "Action",
     "Adventure",
-    "Isekai",
+    "Wuxia",
     "Fantasy"
   ],
   "themes": [
-    "Reincarnation",
-    "Magic"
+    "Martial Arts"
   ],
   "format": [
     "Long Strip",
@@ -36,208 +40,158 @@
     "Full Color"
   ],
   "readOrBuy": {
-    "raw": "https://page.kakao.com/content/60914825",
-    "engtl": "https://tapas.io/series/pick-me-up/info",
+    "raw": "https://comic.naver.com/webtoon/list?titleId=747271",
+    "engtl": "https://www.webtoons.com/en/action/nano-machine/list?title_no=4344",
     "bw": null,
     "amz": null,
     "ebj": null,
     "cdj": null
   },
   "track": {
-    "anilist": "159441",
-    "myanimelist": "154587",
-    "mangaupdates": "r4ksmo5",
-    "animeplanet": "pick-me-up",
-    "novelupdates": "pick-me-up",
-    "kitsu": null
+    "anilist": "120980",
+    "myanimelist": "147863",
+    "mangaupdates": "01w7hvo",
+    "animeplanet": "nano-machine",
+    "novelupdates": null,
+    "kitsu": "57618"
   },
-  "description": "1-Star heroes are just fodder for learning a boss' attack patterns.\n\nThat was Seojin Han's philosophy when playing the notoriously difficult game Pick Me Up. But after being transported into the game as one of those 1-star heroes, he's got no choice but to rise in rank and defeat the player controlling him and his party.\n\nCan a gacha game character hope to defeat a player akin to being his god?",
+  "description": "After being held in disdain and having his life put in danger, an orphan from the Demonic Cult, Cheon Yeo-Woon, has an unexpected visit from his descendant from the future who inserts a nano machine into Cheon Yeo-Woon's body, which drastically changes Cheon Yeo-Woon's life after its activation. The story of Cheon Yeo-Woon's journey of bypassing the Demonic Cult and rising to become the best martial artist has just begun.  \n\n---\n- [Webtoon PV](https://www.youtube.com/watch?v=_t397hfZC3w)\n---\n- [Official Traditional Chinese Translation](https://www.webtoons.com/zh-hant/drama/nanomasin/list?title_no=2085)\n\n- [Official Simplified Chinese Translation](https://www.dongmanmanhua.cn/BOY/moutianchengweimoshen/list?title_no=1519)\n\n- [Official Indonesian Translation](https://www.webtoons.com/id/fantasy/nano-mashin/list?title_no=2194)\n\n- [Official Japanese Translation](https://manga.line.me/product/periodic?id=Z0000948)\n\n- [Official Thai Translation](https://www.webtoons.com/th/action/nano-mashin/list?title_no=2171)",
   "status": "ongoing",
-  "date": 2022,
+  "date": 2020,
   "coverImages": [
     {
-      "volume": "2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a9392e62-78b1-4b08-beed-ea2e5088c0a2.jpg",
+      "volume": "2.1",
+      "url": "https://uploads.mangadex.org/covers/6e4805a6-75ab-462d-883c-4ddedb8e4df6/16406b53-9224-4639-8511-9951484ad99a.jpg",
       "localUrl": "./covers/cover-0.jpg"
     },
     {
-      "volume": "1.9",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/a3cc2385-ad3a-4e29-84cb-9edf39203415.jpg",
+      "volume": "1.2",
+      "url": "https://uploads.mangadex.org/covers/6e4805a6-75ab-462d-883c-4ddedb8e4df6/73fec904-c641-4d30-81ee-5da6482b7c9e.jpg",
       "localUrl": "./covers/cover-1.jpg"
     },
     {
-      "volume": "1.3",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/49760048-def5-41e3-aec8-0ec4942bf6e2.jpg",
+      "volume": "2",
+      "url": "https://uploads.mangadex.org/covers/6e4805a6-75ab-462d-883c-4ddedb8e4df6/664dfc87-4464-486e-bc87-74156805fd18.jpg",
       "localUrl": "./covers/cover-2.jpg"
     },
     {
-      "volume": "1.2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/eaaa28bc-3384-4fe5-ab52-a7db12d184fe.png",
-      "localUrl": "./covers/cover-3.png"
+      "volume": "1",
+      "url": "https://uploads.mangadex.org/covers/6e4805a6-75ab-462d-883c-4ddedb8e4df6/33905cdb-c121-4419-b748-b0e615324bf1.jpg",
+      "localUrl": "./covers/cover-3.jpg"
     },
     {
-      "volume": "1.8",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/1bc958f4-99ef-47b3-95e8-a4d9b1eedc6d.jpg",
+      "volume": "1.1",
+      "url": "https://uploads.mangadex.org/covers/6e4805a6-75ab-462d-883c-4ddedb8e4df6/ae4cc0de-db06-4cbc-94c4-7b61653a33a3.jpg",
       "localUrl": "./covers/cover-4.jpg"
-    },
-    {
-      "volume": "1.7",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33700ed5-d16e-4568-ac22-ea4079eef90b.png",
-      "localUrl": "./covers/cover-5.png"
-    },
-    {
-      "volume": "1.6",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/da6fe319-0fdf-4a88-90bd-f537895bf237.png",
-      "localUrl": "./covers/cover-6.png"
-    },
-    {
-      "volume": "1.5",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/ffb6552c-8b0f-45da-b461-2d9d6060a07e.png",
-      "localUrl": "./covers/cover-7.png"
-    },
-    {
-      "volume": "1.1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/6b07e03d-f675-4b96-beb4-e0c4d50eb266.jpg",
-      "localUrl": "./covers/cover-8.jpg"
-    },
-    {
-      "volume": "1.4",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/aa6fd46b-6661-4d64-a15f-22aaf425f509.jpg",
-      "localUrl": "./covers/cover-9.jpg"
-    },
-    {
-      "volume": "1.3",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/33121e67-7b51-4d64-9ee8-8f0e02b6d1aa.jpg",
-      "localUrl": "./covers/cover-10.jpg"
-    },
-    {
-      "volume": "1.2",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/02e18ff8-7351-4ce5-b2e8-a9e320f05727.jpg",
-      "localUrl": "./covers/cover-11.jpg"
-    },
-    {
-      "volume": "1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/79f85d15-a78b-49e6-bc9e-3431647f44b5.png",
-      "localUrl": "./covers/cover-12.png"
-    },
-    {
-      "volume": "1.1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/4fbfc611-19f8-4a33-b8f3-8535c2779288.jpg",
-      "localUrl": "./covers/cover-13.jpg"
-    },
-    {
-      "volume": "1",
-      "url": "https://uploads.mangadex.org/covers/58167656-a065-4b49-b499-bd73d00555d5/c6551cff-0fe4-4ad2-afc8-a0e452f1decf.jpg",
-      "localUrl": "./covers/cover-14.jpg"
     }
   ],
   "recommendations": [
     {
-      "id": "2db02ba8-8dfe-477b-bd48-6724fc533baf",
-      "title": "Jebal Jom Ilgeodallago",
-      "coverUrl": "https://uploads.mangadex.org/covers/2db02ba8-8dfe-477b-bd48-6724fc533baf/121701a5-f261-4760-8db1-525407683ce3.png.256.jpg",
+      "id": "ac8b964c-7952-431c-8f9c-905aae4de704",
+      "title": "Invincible",
+      "coverUrl": "https://uploads.mangadex.org/covers/ac8b964c-7952-431c-8f9c-905aae4de704/b8bceb08-5f10-49fd-b07c-132213e727fe.jpg.256.jpg",
       "localCover": "./covers/rec-0.jpg"
     },
     {
-      "id": "69e35e70-9a35-4334-ab95-473f1d7dc2da",
-      "title": "Wǒ Dúzì Niánjūn",
-      "coverUrl": "https://uploads.mangadex.org/covers/69e35e70-9a35-4334-ab95-473f1d7dc2da/5a9c45eb-ba5d-4b5d-be45-1ee5a380ed00.png.256.jpg",
+      "id": "0f29b0fd-31db-4b79-805f-97edf7ad2c2a",
+      "title": "The More I Die, the More Invincible I Become",
+      "coverUrl": "https://uploads.mangadex.org/covers/0f29b0fd-31db-4b79-805f-97edf7ad2c2a/00b5f567-d778-4ec3-a1d8-6be0962926e1.png.256.jpg",
       "localCover": "./covers/rec-1.jpg"
     },
     {
-      "id": "26513cab-0b61-482c-aa7c-d042d4fe1914",
-      "title": "Namjuga Je Geongange Jipchakamnida",
-      "coverUrl": "https://uploads.mangadex.org/covers/26513cab-0b61-482c-aa7c-d042d4fe1914/3fafc778-dc3e-4baa-97fc-a205e9ac62ec.png.256.jpg",
+      "id": "06d22615-4713-43dd-985d-377301758d69",
+      "title": "Peerless Battle Spirit",
+      "coverUrl": "https://uploads.mangadex.org/covers/06d22615-4713-43dd-985d-377301758d69/a98a1a7b-9459-4057-8931-30083605c2a8.jpg.256.jpg",
       "localCover": "./covers/rec-2.jpg"
     },
     {
-      "id": "760dd05d-1668-4603-9a87-16634b95494a",
-      "title": "Appa, Jeo neun Amugeot do Haji Aneulgeyo",
-      "coverUrl": "https://uploads.mangadex.org/covers/760dd05d-1668-4603-9a87-16634b95494a/6c68788e-8850-4929-9107-2b224e5d4184.jpg.256.jpg",
+      "id": "68e0f783-66ce-41a4-8115-e2cf2a70c30d",
+      "title": "Strength Through Adversity, My Cultivation Knows No Limits",
+      "coverUrl": "https://uploads.mangadex.org/covers/68e0f783-66ce-41a4-8115-e2cf2a70c30d/b5f0a144-e121-4c17-9782-3b6c3dd82447.jpg.256.jpg",
       "localCover": "./covers/rec-3.jpg"
     },
     {
-      "id": "366e489f-2aa9-4dd4-a06b-5fdf394b1737",
-      "title": "Mistaken as the Monster Duke's Wife",
-      "coverUrl": "https://uploads.mangadex.org/covers/366e489f-2aa9-4dd4-a06b-5fdf394b1737/b24fa117-1627-442a-b486-68dc02ff2b35.jpg.256.jpg",
+      "id": "20c461f3-392d-44d2-ba53-5a850f1e6c42",
+      "title": "The Dragon Emperor",
+      "coverUrl": "https://uploads.mangadex.org/covers/20c461f3-392d-44d2-ba53-5a850f1e6c42/a3ab78ba-4da3-42c0-9642-5a831ab4447b.jpg.256.jpg",
       "localCover": "./covers/rec-4.jpg"
     },
     {
-      "id": "58ba350d-b350-4d73-abc8-1af63d3dfa70",
-      "title": "I'm the Tutor of the Twin Highnesses",
-      "coverUrl": "https://uploads.mangadex.org/covers/58ba350d-b350-4d73-abc8-1af63d3dfa70/2a5eef87-96dd-4d9b-997e-40821537d005.jpg.256.jpg",
+      "id": "6a6a7d37-b10a-4f54-8879-fb4e06d75b7e",
+      "title": "Soul Slayer Chronicles",
+      "coverUrl": "https://uploads.mangadex.org/covers/6a6a7d37-b10a-4f54-8879-fb4e06d75b7e/45d8eca4-7088-420b-90ec-a972c8e688e3.png.256.jpg",
       "localCover": "./covers/rec-5.jpg"
     },
     {
-      "id": "1dd90ea6-9348-4d20-9282-caf856cb506c",
-      "title": "After His Insomnia Was Cured, the Tyrant Became Obsessive",
-      "coverUrl": "https://uploads.mangadex.org/covers/1dd90ea6-9348-4d20-9282-caf856cb506c/d668c095-70ab-4be5-bd26-718ec7fc5faf.jpg.256.jpg",
+      "id": "8f7a6741-57b2-4969-b19c-f4cd781db709",
+      "title": "The Suspicious Boy Is One of the World's Top Ten Masters",
+      "coverUrl": "https://uploads.mangadex.org/covers/8f7a6741-57b2-4969-b19c-f4cd781db709/8f60cbeb-def4-4b73-b07d-b9c1cdac5b01.jpg.256.jpg",
       "localCover": "./covers/rec-6.jpg"
     },
     {
-      "id": "3299fab7-30eb-4ff0-bac0-cb8236fdfb74",
-      "title": "Because I'm an Uncle Who Runs a Weapon Shop",
-      "coverUrl": "https://uploads.mangadex.org/covers/3299fab7-30eb-4ff0-bac0-cb8236fdfb74/73e5b880-726e-42e2-8d1e-6aa6a74dbc4c.png.256.jpg",
+      "id": "4693f33b-5ba1-4be8-8c9a-920a0b25dc2f",
+      "title": "Jade of the Eight Gates",
+      "coverUrl": "https://uploads.mangadex.org/covers/4693f33b-5ba1-4be8-8c9a-920a0b25dc2f/a5c2aef1-5bea-4de2-b42b-3734dd10e397.jpg.256.jpg",
       "localCover": "./covers/rec-7.jpg"
     },
     {
-      "id": "5cb447d3-c3f8-4fe8-a5d5-e8beb03a432d",
-      "title": "The Handmade Tales of the Handmaid",
-      "coverUrl": "https://uploads.mangadex.org/covers/5cb447d3-c3f8-4fe8-a5d5-e8beb03a432d/b6c62e74-d752-4f63-b95b-d93f0243b303.jpg.256.jpg",
+      "id": "4b746676-eca3-458c-9a46-7c08a0fb1b3f",
+      "title": "Shǐshàng Zuìqiáng Jiěfu",
+      "coverUrl": "https://uploads.mangadex.org/covers/4b746676-eca3-458c-9a46-7c08a0fb1b3f/ea719ccb-d0c3-4ba2-b901-32d161056153.jpg.256.jpg",
       "localCover": "./covers/rec-8.jpg"
     },
     {
-      "id": "40c0ac39-4f95-4cb1-bfeb-4b8b1bcce086",
-      "title": "You Are Obsessing Over the Wrong Person, Lord of the Tower!",
-      "coverUrl": "https://uploads.mangadex.org/covers/40c0ac39-4f95-4cb1-bfeb-4b8b1bcce086/fbbf988f-628e-4636-b0dd-104847636d1f.jpg.256.jpg",
+      "id": "cb00804f-49a7-41ad-bc4f-11054c72ead1",
+      "title": "Eternal First God",
+      "coverUrl": "https://uploads.mangadex.org/covers/cb00804f-49a7-41ad-bc4f-11054c72ead1/bbceb74d-e7bb-4c51-b1ba-9a6c420747bb.png.256.jpg",
       "localCover": "./covers/rec-9.jpg"
     },
     {
-      "id": "1ed17a14-6153-4279-8cf1-0a955bf60932",
-      "title": "Father, I Won't Do Anything (Promo)",
-      "coverUrl": "https://uploads.mangadex.org/covers/1ed17a14-6153-4279-8cf1-0a955bf60932/852e6abd-4dbe-4465-8b2a-b1111f6d102f.jpg.256.jpg",
+      "id": "7658c36e-f20c-44d7-a94f-bc0331da9c2c",
+      "title": "The Great Demon King",
+      "coverUrl": "https://uploads.mangadex.org/covers/7658c36e-f20c-44d7-a94f-bc0331da9c2c/d6d5d7c0-faca-4803-afbd-9bb5f85da8a3.jpg.256.jpg",
       "localCover": "./covers/rec-10.jpg"
     },
     {
-      "id": "17fbdc97-60b4-4e85-9bc6-39b5bd0871f7",
-      "title": "Until the Tragic Male Lead Walks Again",
-      "coverUrl": "https://uploads.mangadex.org/covers/17fbdc97-60b4-4e85-9bc6-39b5bd0871f7/37ff25ef-cd09-494c-8ffe-23dc959639ac.jpg.256.jpg",
+      "id": "cd5e9d97-58a7-411f-925d-54cdb2d06ca5",
+      "title": "The King of Fighters: R's Letter",
+      "coverUrl": "https://uploads.mangadex.org/covers/cd5e9d97-58a7-411f-925d-54cdb2d06ca5/82a9a1ad-ebf2-45d0-8ef0-8836e0a3d60e.jpg.256.jpg",
       "localCover": "./covers/rec-11.jpg"
     },
     {
-      "id": "3f14383c-de77-4b9f-94ba-28421c2ea419",
-      "title": "The Transmigrated Mage Life in Another World, Becoming the Strongest in the World with the Knowledge of the Original Story",
-      "coverUrl": "https://uploads.mangadex.org/covers/3f14383c-de77-4b9f-94ba-28421c2ea419/82f82f3a-8434-4abf-8cf3-dbd762edbc39.jpg.256.jpg",
+      "id": "b8786a14-541e-4740-9895-32bb15840597",
+      "title": "Devouring Eternity",
+      "coverUrl": "https://uploads.mangadex.org/covers/b8786a14-541e-4740-9895-32bb15840597/b40a102f-f200-49e6-9e1c-206c92c3a63e.jpg.256.jpg",
       "localCover": "./covers/rec-12.jpg"
     },
     {
-      "id": "22ec995c-969a-4642-b184-b112b199f7de",
-      "title": "Martial Streamer",
-      "coverUrl": "https://uploads.mangadex.org/covers/22ec995c-969a-4642-b184-b112b199f7de/b599194c-ad55-425f-b49e-5cf47eeddd80.jpg.256.jpg",
+      "id": "cb2545d5-33b7-4edd-a9fe-c2a6f314f230",
+      "title": "Seal Me 900 Million Times!",
+      "coverUrl": "https://uploads.mangadex.org/covers/cb2545d5-33b7-4edd-a9fe-c2a6f314f230/c894dd0a-a8d5-4793-8689-7462bc38b2b9.jpg.256.jpg",
       "localCover": "./covers/rec-13.jpg"
     },
     {
-      "id": "4298001b-f28b-490d-a220-ec8d8c23bf93",
-      "title": "I Tamed the Male Lead's Father",
-      "coverUrl": "https://uploads.mangadex.org/covers/4298001b-f28b-490d-a220-ec8d8c23bf93/291ccdc8-6a2d-445e-a158-1d9df7fa9ed9.jpg.256.jpg",
+      "id": "29f3fb76-c2f8-4dfb-ad64-5106cd84c0e2",
+      "title": "The Land of Miracles Unparalleled Bead",
+      "coverUrl": "https://uploads.mangadex.org/covers/29f3fb76-c2f8-4dfb-ad64-5106cd84c0e2/efa11cc7-cebe-4d6c-b1b3-31bcda755d58.png.256.jpg",
       "localCover": "./covers/rec-14.jpg"
     },
     {
-      "id": "73776ecc-0eaa-43d9-806e-81e027bfe0ce",
-      "title": "The Gamer: Fantasia",
-      "coverUrl": "https://uploads.mangadex.org/covers/73776ecc-0eaa-43d9-806e-81e027bfe0ce/5e1851a6-3664-41de-a9a8-7794a1ee8711.jpg.256.jpg",
+      "id": "783007d1-88b9-45de-a914-f86018264fa5",
+      "title": "Strong Gale, Mad Dragon",
+      "coverUrl": "https://uploads.mangadex.org/covers/783007d1-88b9-45de-a914-f86018264fa5/5725353f-1a3c-41e9-bb7c-d7dbe7f03b52.jpg.256.jpg",
       "localCover": "./covers/rec-15.jpg"
     },
     {
-      "id": "5c4ed3a8-7806-4bae-bdc3-87965eea0c31",
-      "title": "The Emperor's Partner",
-      "coverUrl": "https://uploads.mangadex.org/covers/5c4ed3a8-7806-4bae-bdc3-87965eea0c31/039cdac8-8b1a-40f4-a1ad-45280bba6db2.jpg.256.jpg",
+      "id": "d33f8dbb-a949-4658-8bf9-fed10b951be3",
+      "title": "Peerless Martial Spirit",
+      "coverUrl": "https://uploads.mangadex.org/covers/d33f8dbb-a949-4658-8bf9-fed10b951be3/8b034a90-91f5-4e8d-991d-2c95940a25aa.jpg.256.jpg",
       "localCover": "./covers/rec-16.jpg"
     },
     {
-      "id": "57be8062-ba85-4812-9cd8-dc89bb1549a1",
-      "title": "The Tyrant's Tranquilizer (Promo)",
-      "coverUrl": "https://uploads.mangadex.org/covers/57be8062-ba85-4812-9cd8-dc89bb1549a1/98ddf20f-514a-4ee4-b874-fc3424583340.jpg.256.jpg",
+      "id": "b6b2c115-00e8-4a0e-ba00-04b2b405b303",
+      "title": "A Will Eternal",
+      "coverUrl": "https://uploads.mangadex.org/covers/b6b2c115-00e8-4a0e-ba00-04b2b405b303/7d1e193b-064a-4f93-9f31-99285bbe413c.jpg.256.jpg",
       "localCover": "./covers/rec-17.jpg"
     }
   ]

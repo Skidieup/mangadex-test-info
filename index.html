@@ -1,292 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MangaDex Search</title>
+  <title>Nano Machine — Info</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Geist', 'Poppins', system-ui, sans-serif; }
     body {
       background: #101010;
-      color: #fff;
+      color: #ffffff;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16vh 20px 56px;
-      transition: padding-top 0.28s ease;
+      padding: 36px 20px 72px;
+      -webkit-font-smoothing: antialiased;
     }
-    body.has-expanded { padding-top: 5vh; }
 
-    .search-shell {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      transition: max-width 0.28s ease;
-    }
-    body.has-expanded .search-shell {
-      max-width: 880px;
-      padding: 2px;
-      gap: 6px;
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px;
       border-radius: 22px;
       background: #171717;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
-    }
-
-    .search-bar-card {
-      background: #1E1E1E;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    body.has-expanded .search-bar-card { border-radius: 20px; }
-
-    .search-bar {
-      min-height: 46px;
-      padding: 0 12px 0 16px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
       display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .search-icon-left { color: #777; display: inline-flex; }
-    .search-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f4f4f5;
-      font-size: 14px;
-    }
-    .search-input::placeholder { color: #777; }
-
-    .bar-actions { display: flex; align-items: center; gap: 4px; }
-    .bar-icon-btn {
-      width: 30px; height: 30px; border: none; background: transparent;
-      color: #888; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
-    .bar-icon-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
-    .clear-btn { display: none; }
-    body.has-input .clear-btn { display: inline-flex; }
-
-    .filter-menu {
-      display: none;
       flex-direction: column;
-      gap: 3px;
-      position: absolute;
-      top: 54px;
-      right: 2px;
-      min-width: 170px;
-      padding: 8px;
-      border-radius: 16px;
-      background: #050505;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
-      z-index: 40;
+      gap: 12px;
     }
-    .filter-menu.is-open { display: flex; }
-    .filter-option {
-      width: 100%; padding: 10px 14px; border: none; border-radius: 11px;
-      background: transparent; color: #f4f4f5; font-size: 13.5px; font-weight: 600;
-      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    }
-    .filter-option:hover, .filter-option.is-selected { background: #1e1e1e; }
-    .filter-option .check-icon { display: none; }
-    .filter-option.is-selected .check-icon { display: inline-flex; }
 
-    .results-drawer {
+    .card {
+      background: #1E1E1E;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .hero-card {
       display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
-      overflow: hidden;
-      border-radius: 20px;
-      background: #1E1E1E;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
     }
-    body.has-expanded .results-drawer { grid-template-rows: 1fr; }
-    .results-inner { overflow: hidden; }
-    .results-scroll { max-height: 74vh; overflow-y: auto; padding: 16px; }
+    @media (max-width: 760px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .cover-box { max-width: 210px; }
+    }
 
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
+    .cover-box {
+      position: relative;
       border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      overflow: hidden;
+      background: #141416;
+      cursor: zoom-in;
     }
-    .item-title { font-size: 15px; font-weight: 700; color: #fff; }
-    .item-alt { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .item-desc {
-      font-size: 12.5px; color: #cbd5e1; line-height: 1.5;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    .cover-box img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .zoom-pill {
+      position: absolute; right: 8px; bottom: 8px;
+      background: #050505; color: #f4f4f5;
+      border-radius: 999px; padding: 6px; display: inline-flex;
     }
-    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
-    .badge { background: rgba(255,255,255,0.12); color: #f8fafc; padding: 2px 8px; border-radius: 999px; font-weight: 600; text-transform: uppercase; font-size: 10.5px; }
-    .badge.adult { background: #ef4444; color: #fff; }
-    .item-link { color: #93c5fd; text-decoration: none; margin-left: auto; font-weight: 500; }
-    .item-link:hover { text-decoration: underline; }
 
-    .state-msg { text-align: center; color: #888; padding: 28px 12px; font-size: 13.5px; }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; }
+    .alt { margin-top: 6px; color: #9ca3af; font-family: 'Poppins', sans-serif; font-size: 0.86rem; line-height: 1.5; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #171717; color: #f4f4f5; border-radius: 999px;
+      padding: 6px 12px; font-size: 0.78rem; font-weight: 600; text-transform: capitalize;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 12px; align-items: start; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #8c8c94; margin-bottom: 10px;
+    }
+    .sec-title svg { width: 14px; height: 14px; color: #d4d4d8; }
+
+    .meta-val { font-size: 0.88rem; line-height: 1.5; color: #f4f4f5; margin-bottom: 14px; }
+    .meta-val:last-child { margin-bottom: 0; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chips:last-child { margin-bottom: 0; }
+    .chip { background: #171717; color: #e4e4e7; border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .links:last-child { margin-bottom: 0; }
+    .ext-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; color: #f4f4f5; background: #171717;
+      border-radius: 10px; padding: 7px 12px; font-size: 0.78rem; font-weight: 600;
+    }
+    .ext-link:hover { background: #262626; }
+    .ext-link svg { width: 13px; height: 13px; }
+
+    .desc { font-family: 'Poppins', sans-serif; font-size: 0.9rem; line-height: 1.7; color: #d4d4d8; white-space: pre-line; }
+
+    .covers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+    .cover-tile {
+      position: relative; border: none; padding: 0; border-radius: 10px;
+      overflow: hidden; background: #141416; cursor: zoom-in;
+    }
+    .cover-tile img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .cover-vol {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 5, 5, 0.86); color: #f4f4f5;
+      font-size: 0.7rem; font-weight: 600; padding: 4px; text-align: center;
+    }
+
+    .recs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .rec-card { background: #171717; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+    .rec-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #141416; }
+    .rec-body { padding: 8px 10px; }
+    .rec-title { font-size: 0.8rem; font-weight: 700; line-height: 1.3; }
+    .rec-id { font-size: 0.68rem; color: #8c8c94; margin-top: 3px; word-break: break-all; }
+    .empty { color: #8c8c94; font-size: 0.84rem; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(5, 5, 5, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(92vw, 760px); max-height: 85vh; border-radius: 12px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 18px; width: 42px; height: 42px;
+      border: none; border-radius: 999px; background: #1E1E1E; color: #fff;
+      display: grid; place-items: center; cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <main class="search-shell">
-    <div class="search-bar-card">
-      <div class="search-bar">
-        <span class="search-icon-left"><i data-lucide="search" style="width:17px;height:17px;"></i></span>
-        <input id="searchInput" class="search-input" type="text" placeholder="Search MangaDex..." autocomplete="off" />
-        <div class="bar-actions">
-          <button id="clearBtn" class="bar-icon-btn clear-btn" type="button" aria-label="Clear"><i class="bi bi-x-circle-fill"></i></button>
-          <button id="filterBtn" class="bar-icon-btn" type="button" aria-label="Filter"><i class="bi bi-filter"></i></button>
+  <main class="shell">
+    <section class="card hero-card">
+      <div class="cover-box" id="mainCoverBox" title="Click to enlarge">
+        <img id="mainCover" alt="Nano Machine cover" />
+        <span class="zoom-pill"><i data-lucide="maximize-2"></i></span>
+      </div>
+      <div>
+        <h1 id="title">Loading...</h1>
+        <div class="alt" id="altTitles"></div>
+        <div class="pills">
+          <span class="pill"><i data-lucide="activity"></i><span id="status">—</span></span>
+          <span class="pill"><i data-lucide="calendar"></i><span id="date">—</span></span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="filterMenu" class="filter-menu">
-      <button type="button" class="filter-option is-selected" data-rating="all"><span>All</span><i class="bi bi-check2 check-icon"></i></button>
-      <button type="button" class="filter-option" data-rating="safe"><span>Safe</span><i class="bi bi-check2 check-icon"></i></button>
-      <button type="button" class="filter-option" data-rating="adult"><span>18+</span><i class="bi bi-check2 check-icon"></i></button>
-    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <section class="card">
+          <div class="sec-title"><i data-lucide="pen-tool"></i>Authors</div>
+          <div class="meta-val" id="authors">—</div>
+          <div class="sec-title"><i data-lucide="brush"></i>Artists</div>
+          <div class="meta-val" id="artists">—</div>
+          <div class="sec-title"><i data-lucide="layers"></i>Format</div>
+          <div class="chips" id="format"></div>
+          <div class="sec-title"><i data-lucide="sparkles"></i>Genres</div>
+          <div class="chips" id="genres"></div>
+          <div class="sec-title"><i data-lucide="tag"></i>Themes</div>
+          <div class="chips" id="themes"></div>
+        </section>
 
-    <div class="results-drawer">
-      <div class="results-inner">
-        <div class="results-scroll" id="resultsArea"></div>
+        <section class="card">
+          <div class="sec-title"><i data-lucide="book-open"></i>Read or Buy</div>
+          <div class="links" id="readOrBuy"></div>
+          <div class="sec-title"><i data-lucide="bookmark"></i>Track</div>
+          <div class="links" id="track"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="sec-title"><i data-lucide="align-left"></i>Description</div>
+          <p class="desc" id="description"></p>
+        </section>
+
+        <section class="card">
+          <div class="sec-title"><i data-lucide="images"></i>Cover Images</div>
+          <div class="covers-grid" id="coverGallery"></div>
+        </section>
+
+        <section class="card">
+          <div class="sec-title"><i data-lucide="thumbs-up"></i>Recommendations</div>
+          <div class="recs-grid" id="recommendations"></div>
+        </section>
       </div>
     </div>
   </main>
 
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close"><i data-lucide="x"></i></button>
+    <img id="lightboxImg" alt="Enlarged cover" />
+  </div>
+
   <script>
-    lucide.createIcons();
-
-    const MD_API = "https://api.mangadex.org/manga";
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const filterBtn = document.getElementById("filterBtn");
-    const filterMenu = document.getElementById("filterMenu");
-    const resultsArea = document.getElementById("resultsArea");
-
-    let activeRating = "all";
-    let timer = null;
-    let controller = null;
+    const TRACK_URLS = {
+      anilist: (v) => `https://anilist.co/manga/${v}`,
+      myanimelist: (v) => `https://myanimelist.net/manga/${v}`,
+      mangaupdates: (v) => `https://www.mangaupdates.com/series/${v}`,
+      animeplanet: (v) => `https://www.anime-planet.com/manga/${v}`,
+      novelupdates: (v) => `https://www.novelupdates.com/series/${v}`,
+      kitsu: (v) => `https://kitsu.app/manga/${v}`,
+    };
+    const READ_BUY_LABELS = { raw: "Raw", engtl: "English TL", bw: "BookWalker", amz: "Amazon", ebj: "eBookJapan", cdj: "CDJapan" };
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const toUrl = (v) => (!v || typeof v !== "string") ? null : (/^https?:\/\//i.test(v) ? v : `https://${v}`);
 
-    function pickTitle(attr) {
-      const t = attr?.title || {};
-      return t.en || t["en-ro"] || t["ko-ro"] || t.ja || Object.values(t)[0] || "Untitled";
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const openLightbox = (src) => { if (!src) return; lightboxImg.src = src; lightbox.classList.add("open"); };
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    function renderChips(el, arr) {
+      const list = Array.isArray(arr) ? arr.filter(Boolean) : [];
+      el.innerHTML = list.length ? list.map((x) => `<span class="chip">${esc(x)}</span>`).join("") : `<span class="empty">None</span>`;
     }
 
-    function pickDesc(attr) {
-      const d = attr?.description || {};
-      return d.en || Object.values(d)[0] || "No description.";
+    function renderLinks(el, entries) {
+      const list = entries.filter((e) => e.url);
+      el.innerHTML = list.length
+        ? list.map((e) => `<a class="ext-link" href="${e.url}" target="_blank" rel="noopener noreferrer">${esc(e.label)}<i data-lucide="external-link"></i></a>`).join("")
+        : `<span class="empty">None</span>`;
     }
 
-    async function runSearch(raw) {
-      const q = raw.trim();
-      if (!q) {
-        document.body.classList.remove("has-expanded");
-        resultsArea.innerHTML = "";
-        return;
-      }
+    function render(data) {
+      document.title = `${data.title || "Nano Machine"} — Info`;
+      document.getElementById("title").textContent = data.title || "Untitled";
+      document.getElementById("altTitles").textContent = (data.alternativeTitles || []).join(" • ");
+      document.getElementById("status").textContent = data.status || "—";
+      document.getElementById("date").textContent = data.date ?? "—";
+      document.getElementById("authors").textContent = (data.authors || []).join(", ") || "—";
+      document.getElementById("artists").textContent = (data.artists || []).join(", ") || "—";
+      document.getElementById("description").textContent = data.description || "No description.";
 
-      if (controller) controller.abort();
-      controller = new AbortController();
-      document.body.classList.add("has-expanded");
-      resultsArea.innerHTML = `<div class="state-msg">Searching MangaDex...</div>`;
+      renderChips(document.getElementById("format"), data.format);
+      renderChips(document.getElementById("genres"), data.genres);
+      renderChips(document.getElementById("themes"), data.themes);
 
-      const params = new URLSearchParams();
-      params.set("title", q);
-      params.set("limit", "15");
-      if (activeRating === "safe") {
-        params.append("contentRating[]", "safe");
-        params.append("contentRating[]", "suggestive");
-      } else if (activeRating === "adult") {
-        params.append("contentRating[]", "erotica");
-        params.append("contentRating[]", "pornographic");
-      } else {
-        ["safe", "suggestive", "erotica", "pornographic"].forEach((r) => params.append("contentRating[]", r));
-      }
+      const rb = data.readOrBuy || {};
+      renderLinks(document.getElementById("readOrBuy"), Object.entries(READ_BUY_LABELS).map(([k, label]) => ({ label, url: toUrl(rb[k]) })));
 
-      try {
-        const res = await fetch(`${MD_API}?${params.toString()}`, {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
+      const tr = data.track || {};
+      renderLinks(document.getElementById("track"), Object.entries(TRACK_URLS).map(([k, fn]) => ({
+        label: k.charAt(0).toUpperCase() + k.slice(1),
+        url: tr[k] ? fn(tr[k]) : null,
+      })));
+
+      const covers = (data.coverImages || [])
+        .map((c) => ({ ...c, src: c.localUrl || c.url }))
+        .filter((c) => c.src && !c.src.endsWith("/undefined") && !c.src.endsWith("/null"));
+
+      const mainCover = document.getElementById("mainCover");
+      const gallery = document.getElementById("coverGallery");
+      if (covers.length) {
+        let idx = 0;
+        const applyMain = (i) => { idx = i; mainCover.src = covers[i].src; };
+        applyMain(0);
+        mainCover.onerror = () => { if (idx + 1 < covers.length) applyMain(idx + 1); };
+        document.getElementById("mainCoverBox").onclick = () => openLightbox(mainCover.src);
+
+        gallery.innerHTML = covers.map((c, i) => `
+          <button class="cover-tile" type="button" data-i="${i}">
+            <img src="${esc(c.src)}" alt="Cover ${i + 1}" loading="lazy" />
+            <div class="cover-vol">${c.volume ? `Vol ${esc(c.volume)}` : `#${i + 1}`}</div>
+          </button>
+        `).join("");
+        gallery.querySelectorAll(".cover-tile").forEach((btn) => {
+          btn.addEventListener("click", () => openLightbox(covers[Number(btn.dataset.i)].src));
         });
-        if (!res.ok) throw new Error(`MangaDex HTTP ${res.status}`);
-        const json = await res.json();
-        const items = json.data || [];
-
-        if (!items.length) {
-          resultsArea.innerHTML = `<div class="state-msg">No results found.</div>`;
-          return;
-        }
-
-        resultsArea.innerHTML = `<div class="list">` + items.map((item) => {
-          const attr = item.attributes || {};
-          const title = pickTitle(attr);
-          const alts = (attr.altTitles || []).flatMap((o) => Object.values(o)).slice(0, 4).join(" • ");
-          const rating = attr.contentRating || "safe";
-          const isAdult = rating === "pornographic" || rating === "erotica";
-          const status = attr.status || "—";
-          const year = attr.year || "—";
-          const desc = pickDesc(attr).replace(/\s+/g, " ").trim();
-
-          return `
-            <div class="item">
-              <div class="item-title">${esc(title)}</div>
-              ${alts ? `<div class="item-alt">${esc(alts)}</div>` : ""}
-              <div class="item-desc">${esc(desc)}</div>
-              <div class="item-meta">
-                <span class="badge ${isAdult ? "adult" : ""}">${esc(isAdult ? "18+" : rating)}</span>
-                <span>${esc(status)}</span>
-                <span>${esc(year)}</span>
-                <a class="item-link" href="https://mangadex.org/title/${esc(item.id)}" target="_blank" rel="noopener noreferrer">MangaDex</a>
-              </div>
-            </div>
-          `;
-        }).join("") + `</div>`;
-      } catch (err) {
-        if (err.name === "AbortError") return;
-        resultsArea.innerHTML = `<div class="state-msg">${esc(err.message)}</div>`;
+      } else {
+        gallery.innerHTML = `<span class="empty">No cover images</span>`;
       }
+
+      const recs = data.recommendations || [];
+      const recsEl = document.getElementById("recommendations");
+      recsEl.innerHTML = recs.length
+        ? recs.map((r, i) => {
+            const src = r.localCover || r.coverUrl || "";
+            return `
+              <div class="rec-card" data-i="${i}">
+                ${src ? `<img src="${esc(src)}" alt="${esc(r.title || "Recommendation")}" loading="lazy" />` : ""}
+                <div class="rec-body">
+                  <div class="rec-title">${esc(r.title || "Untitled")}</div>
+                  <div class="rec-id">${esc(r.id || "")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<span class="empty">No recommendations</span>`;
+
+      recsEl.querySelectorAll(".rec-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const r = recs[Number(card.dataset.i)];
+          openLightbox(r?.localCover || r?.coverUrl);
+        });
+      });
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
-    searchInput.addEventListener("input", () => {
-      document.body.classList.toggle("has-input", searchInput.value.length > 0);
-      clearTimeout(timer);
-      timer = setTimeout(() => runSearch(searchInput.value), 350);
-    });
-
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      document.body.classList.remove("has-input", "has-expanded");
-      resultsArea.innerHTML = "";
-    });
-
-    filterBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      filterMenu.classList.toggle("is-open");
-    });
-
-    document.addEventListener("click", () => filterMenu.classList.remove("is-open"));
-
-    filterMenu.querySelectorAll(".filter-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeRating = btn.dataset.rating;
-        filterMenu.querySelectorAll(".filter-option").forEach((b) => b.classList.toggle("is-selected", b === btn));
-        if (searchInput.value.trim()) runSearch(searchInput.value);
+    fetch("./output.json", { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(render)
+      .catch((err) => {
+        document.getElementById("title").textContent = "Failed to load output.json";
+        document.getElementById("description").textContent = String(err);
+        if (window.lucide) window.lucide.createIcons();
       });
-    });
   </script>
 </body>
 </html>
